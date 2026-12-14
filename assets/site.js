@@ -783,7 +783,7 @@ renderStack(patents, "patent-list");
 renderStack(books, "book-list");
 setupTabs();
 setupNavigation();
-setupTilt();
+// Hover tilt removed with the card redesign.
 // Scroll-fade entrances removed: content is visible immediately.
 setupCounters();
 // The 3D scene (assets/scene.js) loads as a module; fall back to the 2D canvas if it never starts.
