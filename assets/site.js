@@ -1,5 +1,17 @@
 const fullPublications = [
   {
+    title: "AXE: AlpaSim E2E Closed Loop Challenge Technical Report",
+    authors: "J. Lim, S. Lee, S. Hwang, ..., S. Mishra, ..., D. Kum (KAIST AXE Lab, 23 authors)",
+    venue: "Technical report, arXiv:2611.30511 [cs.RO]",
+    year: "2026",
+    citations: "",
+    note: "Innovation Award, NVIDIA AlpaSim E2E Closed Loop Challenge 2026 (Physical AI AV track)",
+    links: [
+      { url: "https://arxiv.org/abs/2611.30511", label: "Preprint →" },
+      { url: "https://nvidia-alpasime2eclosedloopchallenge2026.hf.space/?view=pai-finals#leaderboard", label: "Challenge results →" }
+    ]
+  },
+  {
     title: "Automated Robot (Car) using Artificial Intelligence",
     authors: "S. Mishra, C. S. Minh, H. T. Chuc, T. V. Long, T. T. Nguyen",
     venue: "2021 International Seminar on Machine Learning, Optimization, and Data Science",
@@ -447,13 +459,15 @@ function renderPublications(items, containerId) {
     body.appendChild(makeEl("p", "publication-authors", item.authors));
     body.appendChild(makeEl("p", "publication-meta", `${item.venue} · ${item.year}`));
     if (item.note) body.appendChild(makeEl("p", "publication-note", item.note));
-    if (item.url) {
-      const link = makeEl("a", "stack-link", item.linkLabel || "View →");
-      link.href = item.url;
+    const links = item.links || (item.url ? [{ url: item.url, label: item.linkLabel }] : []);
+    links.forEach((l) => {
+      const link = makeEl("a", "stack-link", l.label || "View →");
+      link.href = l.url;
       link.target = "_blank";
       link.rel = "noreferrer";
+      link.style.marginRight = "1.25rem";
       body.appendChild(link);
-    }
+    });
 
     const badges = makeEl("div", "publication-badges");
     badges.appendChild(makeEl("span", "badge", item.year));
