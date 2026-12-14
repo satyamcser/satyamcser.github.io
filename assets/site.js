@@ -13,14 +13,14 @@ const selectedPublications = [
   },
   {
     title: "Koopman Spectral Dynamics for Interpretable and Predictive Semantic Drift in Language Models",
-    venue: "IEEE ICDM 2025 (A*) · 2025",
+    venue: "IEEE ICDM 2025 · 2025",
     note: "First author · Presented",
     figure: "", // add assets/figures/koopman-icdm.jpg to show this card
     links: [{ url: "https://doi.org/10.1109/ICDM65498.2025.00068", label: "Paper →" }]
   },
   {
     title: "EDL-HJAE: An Ensemble Deep Learning Framework for Multimodal Gait Analysis and Hip Joint Asymmetry Evaluation",
-    venue: "Multimedia Tools and Applications (SJR Q1) · 2026",
+    venue: "Multimedia Tools and Applications · 2026",
     note: "Second author",
     figure: "", // add assets/figures/edl-hjae.jpg to show this card
     links: []
@@ -36,7 +36,7 @@ const fullPublications = [
     venue: "IEEE International Conference on Data Mining, ICDM 2025, 605-612",
     year: "2025",
     citations: "",
-    note: "First author · IEEE ICDM 2025 (A*) · Presented"
+    note: "First author · Presented at IEEE ICDM 2025"
   },
   {
     title: "EDL-HJAE: An Ensemble Deep Learning Framework for Multimodal Gait Analysis and Hip Joint Asymmetry Evaluation",
@@ -44,7 +44,7 @@ const fullPublications = [
     venue: "Multimedia Tools and Applications",
     year: "2026",
     citations: "",
-    note: "SJR Q1 · Second author"
+    note: "Second author"
   },
   {
     title: "LSTM Network-Based Accurate Greenhouse Temperature Forecasting through Privacy-Preserving Federated Learning",
@@ -52,7 +52,7 @@ const fullPublications = [
     venue: "Human-centric Computing and Information Sciences, 16, 1-35",
     year: "2026",
     citations: "",
-    note: "SJR Q2"
+    note: ""
   },
   {
     title: "AXE: AlpaSim E2E Closed Loop Challenge Technical Report",
@@ -80,7 +80,7 @@ const fullPublications = [
     venue: "RICE, 41-50",
     year: "2023",
     citations: "4",
-    note: "SJR Q1 · First author"
+    note: "First author"
   },
   {
     title: "DICKT: Deep Learning-Based Image Captioning using Keras and TensorFlow",
@@ -88,7 +88,7 @@ const fullPublications = [
     venue: "RICE, 105-110",
     year: "2023",
     citations: "2",
-    note: "SJR Q1"
+    note: ""
   },
   {
     title: "MACCHIEF: Machine Learning-Based Algorithm Classification for Complaint Handling and Improved Efficiency in Firms",
@@ -96,7 +96,7 @@ const fullPublications = [
     venue: "RICE, 99-103",
     year: "2023",
     citations: "2",
-    note: "SJR Q1"
+    note: ""
   },
   {
     title: "SATMeas - Object Detection and Measurement: Canny Edge Detection Algorithm",
@@ -104,7 +104,7 @@ const fullPublications = [
     venue: "Artificial Intelligence and Mobile Services, AIMS 2022, LNCS",
     year: "2022",
     citations: "26",
-    note: "SJR Q2"
+    note: ""
   },
   {
     title: "SafeRL-Lite: A Lightweight, Explainable, and Constrained Reinforcement Learning Library",
@@ -274,7 +274,7 @@ const fullPublications = [
     venue: "Lecture Notes in Networks and Systems, 24-33",
     year: "2026",
     citations: "",
-    note: "SJR Q4"
+    note: ""
   },
   {
     title: "Neuro-Symbolic Attention Modulation in Biomedical QA via Signal Algebra-Augmented LLMs",
@@ -282,7 +282,7 @@ const fullPublications = [
     venue: "Lecture Notes in Networks and Systems, 116-125",
     year: "2026",
     citations: "",
-    note: "SJR Q4"
+    note: ""
   },
   {
     title: "NeuralDMD vs Transformers: A Spectral Benchmark for Economic Signal Forecasting",
@@ -290,7 +290,7 @@ const fullPublications = [
     venue: "Lecture Notes in Networks and Systems, 457-466",
     year: "2026",
     citations: "",
-    note: "SJR Q4"
+    note: ""
   },
   {
     title: "AeroSenseNet: When Physics Meets Transformers for Predicting Aircraft Maneuvers from Jet Engine Sensors",
@@ -298,7 +298,7 @@ const fullPublications = [
     venue: "Lecture Notes in Networks and Systems 1831, 214-223",
     year: "2026",
     citations: "",
-    note: "SJR Q4"
+    note: ""
   }
 ];
 
