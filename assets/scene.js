@@ -8,13 +8,13 @@ const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mobile = window.matchMedia("(max-width: 820px)").matches;
 
 const COLORS = {
-  bg: 0x050816,
-  cyan: 0x69e6ff,
-  blue: 0x7a8cff,
-  violet: 0xbd7cff,
-  green: 0x65ffc8,
-  pink: 0xff7ad9,
-  body: 0x0b1430
+  bg: 0xf5f6f3,
+  cyan: 0x0f766e,
+  blue: 0x334155,
+  violet: 0x64748b,
+  green: 0x0d9488,
+  pink: 0xc2410c,
+  body: 0xffffff
 };
 
 const LANES = [-3.6, 0, 3.6];
@@ -74,7 +74,7 @@ function makeCar(edgeColor) {
 
   const wheelGeo = new THREE.CylinderGeometry(0.36, 0.36, 0.3, 14);
   wheelGeo.rotateZ(Math.PI / 2);
-  const wheelMat = new THREE.MeshBasicMaterial({ color: 0x02040c });
+  const wheelMat = new THREE.MeshBasicMaterial({ color: 0xf5f6f3 });
   const wheelEdge = new THREE.EdgesGeometry(wheelGeo, 30);
   [[-0.95, -1.4], [0.95, -1.4], [-0.95, 1.4], [0.95, 1.4]].forEach(([x, z]) => {
     const wheel = new THREE.Mesh(wheelGeo, wheelMat);
@@ -84,7 +84,7 @@ function makeCar(edgeColor) {
     car.add(wheel, rim);
   });
 
-  const tail = new THREE.MeshBasicMaterial({ color: 0xff3d6e });
+  const tail = new THREE.MeshBasicMaterial({ color: 0xdc2626 });
   [-0.7, 0.7].forEach((x) => {
     const light = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.1, 0.05), tail);
     light.position.set(x, 0.75, 2.22);
@@ -98,7 +98,7 @@ function makeLabel(text, color) {
   c.width = 256;
   c.height = 64;
   const ctx = c.getContext("2d");
-  ctx.fillStyle = "rgba(5, 8, 22, 0.78)";
+  ctx.fillStyle = "rgba(250, 250, 247, 0.78)";
   ctx.strokeStyle = color;
   ctx.lineWidth = 3;
   ctx.beginPath();
@@ -152,7 +152,7 @@ function start() {
   // Road surface, edge lines and dashed lane dividers.
   const road = new THREE.Mesh(
     new THREE.PlaneGeometry(ROAD_HALF * 2 + 0.6, 260),
-    new THREE.MeshBasicMaterial({ color: 0x060a1c })
+    new THREE.MeshBasicMaterial({ color: 0xf1f2ee })
   );
   road.rotation.x = -Math.PI / 2;
   road.position.set(0, 0.01, -90);
@@ -170,7 +170,7 @@ function start() {
   const dashes = new THREE.Group();
   const dashGeo = new THREE.PlaneGeometry(0.12, 2.6);
   dashGeo.rotateX(-Math.PI / 2);
-  const dashMat = new THREE.MeshBasicMaterial({ color: 0xa8b6d3, transparent: true, opacity: 0.55 });
+  const dashMat = new THREE.MeshBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.55 });
   [-1.8, 1.8].forEach((x) => {
     for (let z = 24; z > -170; z -= DASH_PERIOD) {
       const dash = new THREE.Mesh(dashGeo, dashMat);
@@ -183,7 +183,7 @@ function start() {
   // City blocks in two recycled tiles. Building boxes are kept for LiDAR hits.
   const TILE = 110;
   const tiles = [];
-  const fillMat = new THREE.MeshBasicMaterial({ color: 0x0a1230, transparent: true, opacity: 0.9 });
+  const fillMat = new THREE.MeshBasicMaterial({ color: 0xeceee9, transparent: true, opacity: 0.9 });
   const windowMat = new THREE.PointsMaterial({ size: 0.22, color: COLORS.violet, transparent: true, opacity: 0.8 });
   for (let t = 0; t < 2; t += 1) {
     const tile = new THREE.Group();
@@ -232,7 +232,7 @@ function start() {
 
   // Ego vehicle with spinning LiDAR, headlight beams and underglow.
   const ego = makeCar(COLORS.cyan);
-  const puck = edgedBox(0.5, 0.22, 0.5, 0x0e1a3a, COLORS.green);
+  const puck = edgedBox(0.5, 0.22, 0.5, 0xe2e5e0, COLORS.green);
   puck.position.set(0, 1.58, 0.25);
   const ring = new THREE.Mesh(
     new THREE.TorusGeometry(0.34, 0.025, 6, 32),
@@ -246,7 +246,7 @@ function start() {
     color: COLORS.cyan,
     transparent: true,
     opacity: 0.07,
-    blending: THREE.AdditiveBlending,
+    blending: THREE.NormalBlending,
     depthWrite: false
   });
   [-0.65, 0.65].forEach((x) => {
@@ -254,7 +254,7 @@ function start() {
     beam.rotation.x = Math.PI / 2;
     beam.position.set(x, 0.65, -10.2);
     ego.add(beam);
-    const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.1, 0.05), new THREE.MeshBasicMaterial({ color: 0xe8fbff }));
+    const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.1, 0.05), new THREE.MeshBasicMaterial({ color: 0x1f2937 }));
     lamp.position.set(x, 0.72, -2.22);
     ego.add(lamp);
   });
@@ -262,10 +262,10 @@ function start() {
   const glow = new THREE.Mesh(
     new THREE.PlaneGeometry(6, 8),
     new THREE.MeshBasicMaterial({
-      map: glowTexture("105, 230, 255"),
+      map: glowTexture("15, 118, 110"),
       transparent: true,
       depthWrite: false,
-      blending: THREE.AdditiveBlending
+      blending: THREE.NormalBlending
     })
   );
   glow.rotation.x = -Math.PI / 2;
@@ -275,7 +275,7 @@ function start() {
 
   // Tracked agents: cars in adjacent lanes and small robots on the sidewalks.
   const agents = [];
-  const trackColor = "#65ffc8";
+  const trackColor = "#0d9488";
   for (let i = 0; i < (mobile ? 4 : 6); i += 1) {
     const group = makeCar(COLORS.blue);
     const bbox = new THREE.LineSegments(
@@ -306,7 +306,7 @@ function start() {
       lineMaterial(COLORS.pink, 0.9)
     );
     bbox.position.y = 0.72;
-    const label = makeLabel(`robot  0.9${4 + i}`, "#ff7ad9");
+    const label = makeLabel(`robot  0.9${4 + i}`, "#c2410c");
     label.scale.set(2.1, 0.52, 1);
     label.position.set(0, 1.95, 0);
     group.add(bot, mast, beacon, bbox, label);
@@ -339,7 +339,7 @@ function start() {
     new THREE.EdgesGeometry(new THREE.BoxGeometry(1.35, 0.5, 1.35)),
     lineMaterial(COLORS.violet, 0.9)
   );
-  const droneLabel = makeLabel("drone  0.96", "#bd7cff");
+  const droneLabel = makeLabel("drone  0.96", "#475569");
   droneLabel.scale.set(2.1, 0.52, 1);
   droneLabel.position.y = 0.75;
   drone.add(droneBox, droneLabel);
@@ -365,7 +365,7 @@ function start() {
   const pathMat = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    blending: THREE.AdditiveBlending,
+    blending: THREE.NormalBlending,
     side: THREE.DoubleSide,
     uniforms: { time: { value: 0 } },
     vertexShader: `
@@ -406,7 +406,7 @@ function start() {
       vertexColors: true,
       transparent: true,
       depthWrite: false,
-      blending: THREE.AdditiveBlending
+      blending: THREE.NormalBlending
     })
   );
   scene.add(lidar);
@@ -524,7 +524,7 @@ function start() {
       const geo = new THREE.BufferGeometry();
       geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
       geo.setIndex(candIndex);
-      const mat = new THREE.MeshBasicMaterial({ color: COLORS.violet, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
+      const mat = new THREE.MeshBasicMaterial({ color: COLORS.violet, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, blending: THREE.NormalBlending });
       const line = new THREE.Mesh(geo, mat);
       line.visible = false;
       line.renderOrder = 2;
@@ -532,7 +532,7 @@ function start() {
       candidates.push({ lane, ease, pos, geo, mat, line, score: 0 });
     });
   }
-  const scoreLabel = makeLabel("score 0.00", "#65ffc8");
+  const scoreLabel = makeLabel("score 0.00", "#0d9488");
   scoreLabel.scale.set(2.1, 0.52, 1);
   scoreLabel.material.opacity = 0;
   scoreLabel.visible = false;
@@ -601,14 +601,14 @@ function start() {
       scoreLabel.visible = true;
       const ctx = scoreLabel.material.map.image.getContext("2d");
       ctx.clearRect(0, 0, 256, 64);
-      ctx.fillStyle = "rgba(5, 8, 22, 0.78)";
-      ctx.strokeStyle = "#65ffc8";
+      ctx.fillStyle = "rgba(250, 250, 247, 0.78)";
+      ctx.strokeStyle = "#0d9488";
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.roundRect(4, 8, 248, 48, 10);
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = "#65ffc8";
+      ctx.fillStyle = "#0d9488";
       ctx.font = "600 26px 'JetBrains Mono', ui-monospace, monospace";
       ctx.textBaseline = "middle";
       ctx.fillText(`best  ${best.score.toFixed(2)}`, 18, 33);
@@ -649,6 +649,49 @@ function start() {
       pointer.ty = event.clientY / window.innerHeight - 0.5;
     }, { passive: true });
   }
+  // Drag to orbit: mouse drag on empty hero space rotates the camera around the ego car.
+  // The view eases back to the scripted camera a few seconds after the last drag,
+  // unless bird's-eye mode is pinned with the button.
+  const orbit = { yaw: 0, pitch: 0.32, tyaw: 0, tpitch: 0.32, w: 0, dragging: false, last: -100, pinned: false, x: 0, y: 0 };
+  const hero = canvas.closest("body").querySelector(".hero");
+  const BLOCK = "a, button, input, .hud, aside, nav, header";
+  if (!reduce && hero) {
+    hero.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0 || e.target.closest(BLOCK)) return;
+      orbit.dragging = true;
+      orbit.x = e.clientX;
+      orbit.y = e.clientY;
+      hero.classList.add("orbiting");
+      window.getSelection()?.removeAllRanges();
+      e.preventDefault();
+    });
+    document.addEventListener("selectstart", (e) => { if (orbit.dragging) e.preventDefault(); });
+    window.addEventListener("pointermove", (e) => {
+      if (!orbit.dragging) return;
+      orbit.tyaw -= (e.clientX - orbit.x) * 0.006;
+      orbit.tpitch = Math.min(1.5, Math.max(0.12, orbit.tpitch + (e.clientY - orbit.y) * 0.004));
+      orbit.x = e.clientX;
+      orbit.y = e.clientY;
+    }, { passive: true });
+    window.addEventListener("pointerup", () => {
+      if (!orbit.dragging) return;
+      orbit.dragging = false;
+      orbit.last = performance.now() / 1000;
+      hero.classList.remove("orbiting");
+    });
+  }
+  const bevBtn = document.getElementById("bev-toggle");
+  if (bevBtn) {
+    bevBtn.addEventListener("click", () => {
+      orbit.pinned = !orbit.pinned;
+      bevBtn.setAttribute("aria-pressed", String(orbit.pinned));
+      bevBtn.textContent = orbit.pinned ? "Back to chase view" : "Bird's-eye view";
+      if (orbit.pinned) { orbit.tpitch = 1.45; orbit.tyaw = 0; }
+      else { orbit.tpitch = 0.32; orbit.last = performance.now() / 1000 - 10; }
+    });
+  }
+  const orbitPos = new THREE.Vector3();
+  const orbitLook = new THREE.Vector3();
   const camPos = new THREE.Vector3();
   const camLook = new THREE.Vector3();
   const chasePos = new THREE.Vector3();
@@ -673,9 +716,25 @@ function start() {
     bevLook.set(ex * 0.3, 0, -8);
     camPos.lerpVectors(chasePos, bevPos, p);
     camLook.lerpVectors(chaseLook, bevLook, p);
+    const active = orbit.dragging || orbit.pinned || time - orbit.last < 6;
+    orbit.w += ((active ? 1 : 0) - orbit.w) * (active ? 0.12 : 0.03);
+    orbit.yaw += (orbit.tyaw - orbit.yaw) * 0.15;
+    orbit.pitch += (orbit.tpitch - orbit.pitch) * 0.15;
+    if (!active && orbit.w < 0.01) { orbit.tyaw = orbit.yaw = 0; orbit.tpitch = orbit.pitch = 0.32; }
+    if (orbit.w > 0.001) {
+      const r = (orbit.pinned ? 40 : 16 + orbit.pitch * 14) * wide;
+      orbitLook.set(ex, 0.6, -7);
+      orbitPos.set(
+        ex + Math.sin(orbit.yaw) * Math.cos(orbit.pitch) * r,
+        0.6 + Math.sin(orbit.pitch) * r,
+        -7 + Math.cos(orbit.yaw) * Math.cos(orbit.pitch) * r
+      );
+      camPos.lerp(orbitPos, orbit.w);
+      camLook.lerp(orbitLook, orbit.w);
+    }
     camera.position.copy(camPos);
     camera.lookAt(camLook);
-    canvas.style.opacity = String(1 - 0.5 * p);
+    canvas.style.opacity = String((mobile ? 0.62 : 0.85) * (1 - 0.45 * p) + 0.15 * orbit.w);
     return p;
   }
 
@@ -696,7 +755,7 @@ function start() {
     hud.pts.textContent = pointCount.toLocaleString("en-US");
     const tracked = agents.filter((a) => Math.abs(a.group.position.z) < LIDAR_RANGE).length + 1;
     hud.obj.textContent = String(tracked);
-    hud.view.textContent = p > 0.5 ? "BEV" : "CHASE";
+    hud.view.textContent = p > 0.5 || (orbit.w > 0.5 && orbit.pitch > 1) ? "BEV" : orbit.w > 0.5 ? "ORBIT" : "CHASE";
   }
 
   function resize() {

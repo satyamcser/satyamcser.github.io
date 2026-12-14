@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Satyam Mishra | AI Researcher</title>
   <meta name="description" content="Satyam Mishra is an AI Researcher and PhD Researcher at KAIST AXE Lab, Kim Jaechul Graduate School of AI. Research interests include autonomous driving, robotics and physical AI, reinforcement learning, planning, perception, and interpretable AI." />  <meta name="author" content="Satyam Mishra" />
-  <meta name="theme-color" content="#050816" />
+  <meta name="theme-color" content="#f5f6f3" />
 
   <meta property="og:title" content="Satyam Mishra | AI Researcher" />
   <meta property="og:description" content="AI Researcher at KAIST AXE Lab building AI for autonomous vehicles and robots: planning, perception, safe control, and interpretable AI." />
@@ -64,25 +64,25 @@
         <svg viewBox="0 0 64 64" class="brand-icon">
           <defs>
             <linearGradient id="brandGlyphGradient" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#69e6ff" />
-              <stop offset="0.5" stop-color="#8f7cff" />
-              <stop offset="1" stop-color="#ff7ad9" />
+              <stop offset="0" stop-color="#0f766e" />
+              <stop offset="0.5" stop-color="#64748b" />
+              <stop offset="1" stop-color="#c2410c" />
             </linearGradient>
             <radialGradient id="brandSweep" cx="32" cy="40" r="28" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#69E6FF" stop-opacity="0.04"/>
-      <stop offset="1" stop-color="#69E6FF" stop-opacity="0.42"/>
+      <stop offset="0" stop-color="#0f766e" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#0f766e" stop-opacity="0.42"/>
     </radialGradient>
           </defs>
-          <circle cx="32" cy="32" r="28" fill="rgba(105,230,255,0.06)" stroke="url(#brandGlyphGradient)" stroke-width="2" />
+          <circle cx="32" cy="32" r="28" fill="rgba(15, 118, 110, 0.051)" stroke="url(#brandGlyphGradient)" stroke-width="2" />
           <path d="M32 40 L15.9 17.1 A28 28 0 0 1 39.2 12.95 Z" fill="url(#brandSweep)"/>
-          <circle cx="32" cy="40" r="10" stroke="#69E6FF" stroke-opacity="0.4" stroke-width="1.2" fill="none"/>
-          <circle cx="32" cy="40" r="18" stroke="#69E6FF" stroke-opacity="0.22" stroke-width="1.2" fill="none"/>
-          <rect x="11.5" y="22" width="9" height="9" rx="1.6" stroke="#FF7AD9" stroke-width="2" fill="none"/>
-          <path d="M32 33 C32 26 42 24 44 15" stroke="#65FFC8" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="3.2 3.2" fill="none"/>
-          <circle cx="44" cy="14" r="3.2" fill="#65FFC8"/>
-          <rect x="27.5" y="33" width="9" height="14" rx="3" fill="#050816" stroke="url(#brandGlyphGradient)" stroke-width="2.2"/>
+          <circle cx="32" cy="40" r="10" stroke="#0f766e" stroke-opacity="0.4" stroke-width="1.2" fill="none"/>
+          <circle cx="32" cy="40" r="18" stroke="#0f766e" stroke-opacity="0.22" stroke-width="1.2" fill="none"/>
+          <rect x="11.5" y="22" width="9" height="9" rx="1.6" stroke="#c2410c" stroke-width="2" fill="none"/>
+          <path d="M32 33 C32 26 42 24 44 15" stroke="#0d9488" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="3.2 3.2" fill="none"/>
+          <circle cx="44" cy="14" r="3.2" fill="#0d9488"/>
+          <rect x="27.5" y="33" width="9" height="14" rx="3" fill="#f5f6f3" stroke="url(#brandGlyphGradient)" stroke-width="2.2"/>
           <path d="M29.6 37 H34.4" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="1.6" stroke-linecap="round"/>
-          <circle cx="32" cy="41.5" r="1.7" fill="#69E6FF"/>
+          <circle cx="32" cy="41.5" r="1.7" fill="#0f766e"/>
         </svg>
       </span>
       <span class="brand-text">Satyam Mishra</span>
@@ -140,6 +140,10 @@
         <div class="hud-cell"><span>TRACKS</span><b id="hud-obj">0</b><i>obj</i></div>
         <div class="hud-cell"><span>VIEW</span><b id="hud-view">CHASE</b><i>cam</i></div>
         <div class="hud-status"><span class="hud-dot"></span><span id="hud-plan">E2E planner · active</span></div>
+      </div>
+      <div class="scene-controls">
+        <button id="bev-toggle" class="scene-btn" type="button" aria-pressed="false">Bird's-eye view</button>
+        <span class="scene-hint">or drag the empty space to orbit the car</span>
       </div>
       <a class="scroll-cue" href="#about" aria-label="Scroll to About">
         <span class="scroll-cue-track"><span></span></span>

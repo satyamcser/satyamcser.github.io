@@ -17,11 +17,11 @@ if (canvas) {
 
 
 const C = {
-  cyan: 0x69e6ff,
-  violet: 0xbd7cff,
-  green: 0x65ffc8,
-  pink: 0xff7ad9,
-  body: 0x0b1430
+  cyan: 0x0f766e,
+  violet: 0x64748b,
+  green: 0x0d9488,
+  pink: 0xc2410c,
+  body: 0xffffff
 };
 
 function edged(geo, edge, fill = C.body) {
@@ -44,10 +44,10 @@ function start() {
   stage.classList.add("has-robot");
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x050816, 9, 18);
+  scene.fog = new THREE.Fog(0xf5f6f3, 9, 18);
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 50);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-  renderer.setClearColor(0x050816, 0);
+  renderer.setClearColor(0xf5f6f3, 0);
 
   // Workspace floor: polar grid and reach circle.
   const floor = new THREE.Group();

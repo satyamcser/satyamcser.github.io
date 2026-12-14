@@ -655,7 +655,7 @@ function setupCanvas() {
         const dist = Math.hypot(dx, dy);
         if (dist < 145) {
           ctx.globalAlpha = (1 - dist / 145) * 0.38;
-          ctx.strokeStyle = "#69e6ff";
+          ctx.strokeStyle = "#0f766e";
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
@@ -668,8 +668,8 @@ function setupCanvas() {
     ctx.globalAlpha = 0.88;
     particles.forEach((p) => {
       const grd = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 6);
-      grd.addColorStop(0, "rgba(105, 230, 255, 0.8)");
-      grd.addColorStop(1, "rgba(105, 230, 255, 0)");
+      grd.addColorStop(0, "rgba(15, 118, 110, 0.68)");
+      grd.addColorStop(1, "rgba(15, 118, 110, 0)");
       ctx.fillStyle = grd;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r * 6, 0, Math.PI * 2);
