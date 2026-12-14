@@ -732,7 +732,9 @@ function setupReveal() {
         el.style.transitionDelay = "";
       }, 1000 + delay * 1000);
     });
-  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+  // threshold 0 so very tall cards (e.g. the video project on phones) still reveal;
+  // a ratio threshold can never be reached when a card is several screens tall.
+  }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
 
   items.forEach((el) => {
     const siblings = Array.from(el.parentElement.children);
