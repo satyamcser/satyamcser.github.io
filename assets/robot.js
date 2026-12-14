@@ -44,10 +44,10 @@ function start() {
   stage.classList.add("has-robot");
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0xf5f6f3, 9, 18);
+  scene.fog = new THREE.Fog(0xffffff, 9, 18);
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 50);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-  renderer.setClearColor(0xf5f6f3, 0);
+  renderer.setClearColor(0xffffff, 0);
 
   // Workspace floor: polar grid and reach circle.
   const floor = new THREE.Group();

@@ -8,7 +8,7 @@ const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mobile = window.matchMedia("(max-width: 820px)").matches;
 
 const COLORS = {
-  bg: 0xf5f6f3,
+  bg: 0xffffff,
   cyan: 0x0f766e,
   blue: 0x334155,
   violet: 0x64748b,
@@ -74,7 +74,7 @@ function makeCar(edgeColor) {
 
   const wheelGeo = new THREE.CylinderGeometry(0.36, 0.36, 0.3, 14);
   wheelGeo.rotateZ(Math.PI / 2);
-  const wheelMat = new THREE.MeshBasicMaterial({ color: 0xf5f6f3 });
+  const wheelMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
   const wheelEdge = new THREE.EdgesGeometry(wheelGeo, 30);
   [[-0.95, -1.4], [0.95, -1.4], [-0.95, 1.4], [0.95, 1.4]].forEach(([x, z]) => {
     const wheel = new THREE.Mesh(wheelGeo, wheelMat);
@@ -583,7 +583,7 @@ function start() {
         c.mat.color.copy(col);
         c.line.visible = true;
       });
-      if (planHud) planHud.textContent = `Planner · scoring ${candidates.length} candidates`;
+      if (planHud) planHud.textContent = `Planner: scoring ${candidates.length} candidates`;
     }
     const t = time - planStart;
     if (t > 3.2) {
@@ -613,7 +613,7 @@ function start() {
       ctx.textBaseline = "middle";
       ctx.fillText(`best  ${best.score.toFixed(2)}`, 18, 33);
       scoreLabel.material.map.needsUpdate = true;
-      if (planHud) planHud.textContent = `Planner · selected ${best.score.toFixed(2)} of ${candidates.length}`;
+      if (planHud) planHud.textContent = `Planner: picked ${best.score.toFixed(2)} of ${candidates.length}`;
     }
     candidates.forEach((c, i) => {
       const appear = smoothstep(i * 0.05, i * 0.05 + 0.35, t);

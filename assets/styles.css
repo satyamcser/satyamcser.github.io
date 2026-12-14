@@ -1,6 +1,6 @@
 :root {
-  --bg: #f5f6f3;
-  --bg-soft: #eceee9;
+  --bg: #ffffff;
+  --bg-soft: #f4f5f7;
   --bg-card: rgba(255, 255, 255, 0.78);
   --bg-card-strong: rgba(255, 255, 255, 0.94);
   --text: #18212b;
@@ -27,11 +27,7 @@ html {
 body {
   margin: 0;
   color: var(--text);
-  background:
-    radial-gradient(circle at top left, rgba(15, 118, 110, 0.136), transparent 34rem),
-    radial-gradient(circle at 85% 10%, rgba(71, 85, 105, 0.102), transparent 32rem),
-    radial-gradient(circle at 50% 100%, rgba(71, 85, 105, 0.066), transparent 36rem),
-    var(--bg);
+  background: var(--bg);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   line-height: 1.65;
   overflow-x: hidden;
@@ -1034,4 +1030,31 @@ h3 {
     grid-template-columns: 1fr;
   }
 }
+
+/* De-carded lists: publications and timeline read as plain rows, not boxes */
+.publication-list { gap: 0; }
+.publication-card {
+  padding: 18px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.publication-card:hover { transform: none; background: transparent; }
+.timeline-item {
+  padding: 16px 0 16px 34px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.metric-card {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.metrics { grid-template-columns: repeat(3, auto); justify-content: start; gap: 48px; }
 

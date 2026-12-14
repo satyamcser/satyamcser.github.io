@@ -2,25 +2,25 @@
 const selectedPublications = [
   {
     title: "AXE: AlpaSim E2E Closed Loop Challenge Technical Report",
-    venue: "Technical report, arXiv:2611.30511 · 2026",
+    venue: "Technical report, arXiv:2611.30511, 2026",
     note: "Innovation Award, NVIDIA AlpaSim E2E Closed Loop Challenge 2026 (Physical AI AV track)",
     figure: "assets/figures/axe-pipeline.jpg",
     figureAlt: "AXE pipeline: data curation and auto-labeling feed imitation-learning model development, refined with simulator-based RL in AlpaGym",
     links: [
-      { url: "https://arxiv.org/abs/2611.30511", label: "Preprint →" },
-      { url: "https://nvidia-alpasime2eclosedloopchallenge2026.hf.space/?view=pai-finals#leaderboard", label: "Challenge results →" }
+      { url: "https://arxiv.org/abs/2611.30511", label: "Preprint" },
+      { url: "https://nvidia-alpasime2eclosedloopchallenge2026.hf.space/?view=pai-finals#leaderboard", label: "Challenge results" }
     ]
   },
   {
     title: "Koopman Spectral Dynamics for Interpretable and Predictive Semantic Drift in Language Models",
-    venue: "IEEE ICDM 2025 · 2025",
-    note: "First author · Presented",
+    venue: "IEEE ICDM 2025",
+    note: "First author, presented",
     figure: "", // add assets/figures/koopman-icdm.jpg to show this card
-    links: [{ url: "https://doi.org/10.1109/ICDM65498.2025.00068", label: "Paper →" }]
+    links: [{ url: "https://doi.org/10.1109/ICDM65498.2025.00068", label: "Paper" }]
   },
   {
     title: "EDL-HJAE: An Ensemble Deep Learning Framework for Multimodal Gait Analysis and Hip Joint Asymmetry Evaluation",
-    venue: "Multimedia Tools and Applications · 2026",
+    venue: "Multimedia Tools and Applications, 2026",
     note: "Second author",
     figure: "", // add assets/figures/edl-hjae.jpg to show this card
     links: []
@@ -36,7 +36,7 @@ const fullPublications = [
     venue: "IEEE International Conference on Data Mining, ICDM 2025, 605-612",
     year: "2025",
     citations: "",
-    note: "First author · Presented at IEEE ICDM 2025"
+    note: "First author, presented at IEEE ICDM 2025"
   },
   {
     title: "EDL-HJAE: An Ensemble Deep Learning Framework for Multimodal Gait Analysis and Hip Joint Asymmetry Evaluation",
@@ -62,8 +62,8 @@ const fullPublications = [
     citations: "",
     note: "Innovation Award, NVIDIA AlpaSim E2E Closed Loop Challenge 2026 (Physical AI AV track)",
     links: [
-      { url: "https://arxiv.org/abs/2611.30511", label: "Preprint →" },
-      { url: "https://nvidia-alpasime2eclosedloopchallenge2026.hf.space/?view=pai-finals#leaderboard", label: "Challenge results →" }
+      { url: "https://arxiv.org/abs/2611.30511", label: "Preprint" },
+      { url: "https://nvidia-alpasime2eclosedloopchallenge2026.hf.space/?view=pai-finals#leaderboard", label: "Challenge results" }
     ]
   },
   {
@@ -72,7 +72,7 @@ const fullPublications = [
     venue: "2025 International Conference on Electronics, AI and Computing, EAIC, 1-6",
     year: "2025",
     citations: "",
-    note: "Second author · Best Paper Award"
+    note: "Second author, Best Paper Award"
   },
   {
     title: "Immersive Virtual Painting: Pushing Boundaries in Real-Time Computer Vision using OpenCV with C++",
@@ -112,9 +112,9 @@ const fullPublications = [
     venue: "arXiv preprint arXiv:2506.17297",
     year: "2025",
     citations: "1",
-    note: "First author · Open-source library",
+    note: "First author, open-source library",
     url: "https://pypi.org/project/saferl-lite/",
-    linkLabel: "View on PyPI →"
+    linkLabel: "View on PyPI"
   },
   {
     title: "Exploring the Temporal Dynamics and Causal Interactions Between the Amygdala and vmPFC",
@@ -308,7 +308,7 @@ const preprints = [
     authors: "H. Molla, S. Mishra, J. Lim, D. Kum",
     venue: "Preprint",
     year: "Manuscript",
-    note: "Second author · Autonomous driving"
+    note: "Second author"
   },
   {
     title: "C3QG++: Context-Controlled, Explainable, and Efficient Question Generation with Transformers",
@@ -427,7 +427,7 @@ const preprints = [
 const books = [
   {
     title: "QuanSkill’s 16 Weeks to Agentic AI Engineering: A Senior Engineer’s Guide with Hands-on Exercises and Simple Explanations",
-    status: "Live on Amazon · Kindle",
+    status: "Live on Amazon Kindle",
     description: "A structured 16-week guide to building agentic AI systems that retrieve information, reason through tasks, use tools, remember context, and run reliably in real-world settings, with hands-on exercises and capstone milestones.",
     url: "https://www.amazon.in/dp/B0HBMBYKYR"
   },
@@ -451,22 +451,22 @@ const books = [
 const patents = [
   {
     title: "System and Method for Modeling Semantic Drift in Language Models using Koopman Operators",
-    status: "Published in Indian IPR · Examination Stage",
+    status: "Published (Indian IPR), in examination",
     description: "A dynamical systems-based framework to track, model, and mitigate semantic drift in language models using Koopman spectral operators."
   },
   {
     title: "SpectralONN: System and Method for Spectral-Domain Learning in Neural Networks using Functional Operator Theory",
-    status: "Published in Indian IPR · Examination Stage",
+    status: "Published (Indian IPR), in examination",
     description: "A neural network framework operating in the spectral domain with Fourier and Chebyshev bases for interpretable, phase-aware learning."
   },
   {
     title: "C3QG: System and Method for Confidence-Calibrated Question Generation using Conformal and Contrastive Learning",
-    status: "Published in Indian IPR · Examination Stage",
+    status: "Published (Indian IPR), in examination",
     description: "A confidence-aware question generation system integrating conformal prediction, contrastive learning, semantic constraints, and calibration."
   },
   {
     title: "Sparse Is Smart: Efficient 3D Point Cloud Transformers Without Positional Encoding",
-    status: "Stage 1 Approved · Filed in India",
+    status: "Filed in India, Stage 1 approved",
     description: "A Sparse Block Attention architecture that reduces point-cloud transformer complexity by applying attention in local neighborhoods."
   }
 ];
@@ -495,7 +495,7 @@ function renderSelected(items, containerId) {
     body.appendChild(makeEl("p", "publication-meta", item.venue));
     if (item.note) body.appendChild(makeEl("p", "publication-note", item.note));
     (item.links || []).forEach((l) => {
-      const link = makeEl("a", "stack-link", l.label || "View →");
+      const link = makeEl("a", "stack-link", l.label || "View");
       link.href = l.url;
       link.target = "_blank";
       link.rel = "noreferrer";
@@ -517,11 +517,11 @@ function renderPublications(items, containerId) {
     const body = makeEl("div", "publication-body");
     body.appendChild(makeEl("h3", "publication-title", item.title));
     body.appendChild(makeEl("p", "publication-authors", item.authors));
-    body.appendChild(makeEl("p", "publication-meta", `${item.venue} · ${item.year}`));
+    body.appendChild(makeEl("p", "publication-meta", `${item.venue}, ${item.year}`));
     if (item.note) body.appendChild(makeEl("p", "publication-note", item.note));
     const links = item.links || (item.url ? [{ url: item.url, label: item.linkLabel }] : []);
     links.forEach((l) => {
-      const link = makeEl("a", "stack-link", l.label || "View →");
+      const link = makeEl("a", "stack-link", l.label || "View");
       link.href = l.url;
       link.target = "_blank";
       link.rel = "noreferrer";
@@ -548,7 +548,7 @@ function renderStack(items, containerId) {
     article.appendChild(makeEl("h3", "", item.title));
     article.appendChild(makeEl("p", "", item.description));
     if (item.url) {
-      const link = makeEl("a", "stack-link", "View on Amazon →");
+      const link = makeEl("a", "stack-link", "View on Amazon");
       link.href = item.url;
       link.target = "_blank";
       link.rel = "noreferrer";
@@ -784,7 +784,7 @@ renderStack(books, "book-list");
 setupTabs();
 setupNavigation();
 setupTilt();
-setupReveal();
+// Scroll-fade entrances removed: content is visible immediately.
 setupCounters();
 // The 3D scene (assets/scene.js) loads as a module; fall back to the 2D canvas if it never starts.
 window.addEventListener("load", () => {
