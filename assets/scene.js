@@ -505,17 +505,124 @@ function start() {
     lidarGeo.attributes.color.needsUpdate = true;
   }
 
-  // Simple planner: pick a lane with clearance every few seconds.
+  // Generate-then-select planner: every few seconds, fan out candidate trajectories,
+  // score each one (clearance to tracked cars, comfort, progress), then commit to the best.
   let egoLane = 1;
-  let nextPlan = 4;
-  function laneClear(lane) {
-    return agents.every((a) => a.kind !== "car" || Math.abs(a.group.position.x - LANES[lane]) > 1 || a.group.position.z > 10 || a.group.position.z < -30);
+  let nextPlan = 2.5;
+  const CAND_SEGS = 28;
+  const CAND_PROFILES = [0.35, 0.55, 0.8]; // how quickly the lane change completes
+  const candidates = [];
+  const candIndex = [];
+  for (let i = 0; i < CAND_SEGS; i += 1) {
+    const a = i * 2;
+    candIndex.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
   }
+  for (let lane = 0; lane < LANES.length; lane += 1) {
+    CAND_PROFILES.forEach((ease) => {
+      // Thin ribbon instead of a GL line, so the candidates stay visible at 1px line widths.
+      const pos = new Float32Array((CAND_SEGS + 1) * 2 * 3);
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      geo.setIndex(candIndex);
+      const mat = new THREE.MeshBasicMaterial({ color: COLORS.violet, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
+      const line = new THREE.Mesh(geo, mat);
+      line.visible = false;
+      line.renderOrder = 2;
+      scene.add(line);
+      candidates.push({ lane, ease, pos, geo, mat, line, score: 0 });
+    });
+  }
+  const scoreLabel = makeLabel("score 0.00", "#65ffc8");
+  scoreLabel.scale.set(2.1, 0.52, 1);
+  scoreLabel.material.opacity = 0;
+  scoreLabel.visible = false;
+  scene.add(scoreLabel);
+  const planCol = { bad: new THREE.Color(COLORS.pink), mid: new THREE.Color(COLORS.violet), good: new THREE.Color(COLORS.cyan), best: new THREE.Color(COLORS.green) };
+  const planHud = document.getElementById("hud-plan");
+  let planStart = -10;
+  let best = null;
+  let committed = true;
+
+  function candPoint(c, s) {
+    const egoX = ego.position.x;
+    const tx = LANES[c.lane];
+    return [egoX + (tx - egoX) * smoothstep(0, c.ease, s), -2.4 - s * PATH_LEN];
+  }
+
+  function scoreCandidate(c) {
+    let minGap = Infinity;
+    for (let i = 0; i <= CAND_SEGS; i += 1) {
+      const s = i / CAND_SEGS;
+      const [x, z] = candPoint(c, s);
+      const half = 0.14 * (1 - s * 0.4);
+      c.pos.set([x - half, 0.06, z, x + half, 0.06, z], i * 6);
+      agents.forEach((a) => {
+        if (a.kind !== "car") return;
+        const ax = a.group.position.x;
+        const az = a.group.position.z + (speed - a.speed) * s * 1.6; // rough motion forecast
+        const gap = Math.hypot((x - ax) * 1.6, (z - az) * 0.35);
+        if (gap < minGap) minGap = gap;
+      });
+    }
+    c.geo.attributes.position.needsUpdate = true;
+    const safety = Math.min(1, minGap / 4.5);
+    const comfort = 1 - Math.abs(c.lane - egoLane) * 0.12 - (c.ease < 0.4 ? 0.12 : 0) - (c.ease > 0.7 ? 0.05 : 0);
+    const noise = rand(-0.04, 0.04);
+    c.score = Math.max(0.02, Math.min(0.99, 0.62 * safety + 0.38 * comfort + noise - (minGap < 1.6 ? 0.45 : 0)));
+  }
+
   function plan(time) {
-    if (time < nextPlan) return;
-    nextPlan = time + rand(5, 9);
-    const options = [egoLane - 1, egoLane + 1].filter((l) => l >= 0 && l < LANES.length && laneClear(l));
-    if (options.length) egoLane = options[Math.floor(Math.random() * options.length)];
+    if (time >= nextPlan) {
+      nextPlan = time + rand(4.5, 7);
+      planStart = time;
+      committed = false;
+      candidates.forEach(scoreCandidate);
+      best = candidates.reduce((a, b) => (b.score > a.score ? b : a));
+      candidates.forEach((c) => {
+        const col = c.score < 0.45 ? planCol.bad.clone().lerp(planCol.mid, c.score / 0.45) : planCol.mid.clone().lerp(planCol.good, (c.score - 0.45) / 0.55);
+        c.mat.color.copy(col);
+        c.line.visible = true;
+      });
+      if (planHud) planHud.textContent = `Planner · scoring ${candidates.length} candidates`;
+    }
+    const t = time - planStart;
+    if (t > 3.2) {
+      candidates.forEach((c) => { c.line.visible = false; });
+      scoreLabel.visible = false;
+      return;
+    }
+    const SELECT_AT = 1.1;
+    if (!committed && t >= SELECT_AT && best) {
+      committed = true;
+      egoLane = best.lane;
+      best.mat.color.copy(planCol.best);
+      const [ex, ez] = candPoint(best, 0.62);
+      scoreLabel.position.set(ex, 1.1, ez);
+      scoreLabel.visible = true;
+      const ctx = scoreLabel.material.map.image.getContext("2d");
+      ctx.clearRect(0, 0, 256, 64);
+      ctx.fillStyle = "rgba(5, 8, 22, 0.78)";
+      ctx.strokeStyle = "#65ffc8";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(4, 8, 248, 48, 10);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#65ffc8";
+      ctx.font = "600 26px 'JetBrains Mono', ui-monospace, monospace";
+      ctx.textBaseline = "middle";
+      ctx.fillText(`best  ${best.score.toFixed(2)}`, 18, 33);
+      scoreLabel.material.map.needsUpdate = true;
+      if (planHud) planHud.textContent = `Planner · selected ${best.score.toFixed(2)} of ${candidates.length}`;
+    }
+    candidates.forEach((c, i) => {
+      const appear = smoothstep(i * 0.05, i * 0.05 + 0.35, t);
+      let op = appear * (0.25 + 0.55 * c.score);
+      if (t > SELECT_AT) op *= c === best ? 1 : 1 - smoothstep(SELECT_AT, SELECT_AT + 0.7, t);
+      if (c === best) op *= 1 - smoothstep(2.4, 3.2, t);
+      c.mat.opacity = op;
+    });
+    scoreLabel.material.opacity = smoothstep(SELECT_AT, SELECT_AT + 0.3, t) * (1 - smoothstep(2.4, 3.2, t));
   }
 
   function updatePath(targetX) {
