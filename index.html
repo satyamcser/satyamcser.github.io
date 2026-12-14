@@ -149,7 +149,7 @@
 
     <section class="metrics section-padding compact" aria-label="Scholar metrics">
       <div class="metric-card tilt">
-        <span class="metric-value">143</span>
+        <span class="metric-value">148</span>
         <span class="metric-label">Citations</span>
       </div>
       <div class="metric-card tilt">
@@ -299,7 +299,7 @@
       <div class="section-heading centered">
         <p class="eyebrow">Publications</p>
         <h2>Full publications and manuscripts</h2>
-        <p>Citation counts and metrics from Google Scholar, updated October 2026.</p>
+        <p>Citation counts and metrics from Google Scholar, updated December 2026.</p>
       </div>
 
       <h3 class="selected-heading">Selected work</h3>
@@ -324,6 +324,56 @@
         <p class="eyebrow">Projects</p>
         <h2>Selected applied AI systems</h2>
       </div>
+      <article class="feature-project content-card">
+        <div class="feature-head">
+          <p class="eyebrow">AXE Lab · KAIST · 2026 · Real-vehicle testing</p>
+          <h3>Augmented LQG-Based Lateral Control for Autonomous Vehicles</h3>
+          <p class="feature-meta">With Saparkhan Kassymbekov · Apollo Autonomous Driving framework · Hyundai Tucson research vehicle</p>
+          <p>Designed, implemented, and tested an augmented Linear Quadratic Gaussian (LQG) lateral controller on a full-scale autonomous vehicle. The core idea is to put road curvature into the state estimate instead of treating it only as an outside disturbance. This targets the steering oscillations and tracking errors that standard lateral controllers show on curved roads.</p>
+        </div>
+
+        <div class="feature-videos">
+          <figure>
+            <video src="assets/videos/lqg-apollo-telemetry.mp4" poster="assets/videos/lqg-apollo-telemetry.jpg" muted loop playsinline controls preload="none"></video>
+            <figcaption>Apollo visualization with live curvature, station-error and lateral-error telemetry</figcaption>
+          </figure>
+          <figure>
+            <video src="assets/videos/lqg-car-steering.mp4" poster="assets/videos/lqg-car-steering.jpg" muted loop playsinline controls preload="none"></video>
+            <figcaption>In-vehicle test: controller steering the Hyundai Tucson</figcaption>
+          </figure>
+          <figure>
+            <video src="assets/videos/lqg-car-curve.mp4" poster="assets/videos/lqg-car-curve.jpg" muted loop playsinline controls preload="none"></video>
+            <figcaption>In-vehicle test through a curve with a safety driver standing by</figcaption>
+          </figure>
+        </div>
+
+        <div class="feature-columns">
+          <div>
+            <h4>Approach</h4>
+            <ul>
+              <li><b>Modelling:</b> lateral-dynamics state space with lateral and heading error, and road curvature and curvature rate as augmented states. Compared four-state and six-state designs.</li>
+              <li><b>Control:</b> LQR steering with a Kalman observer that also estimates curvature disturbance, plus feedforward and feedback integration.</li>
+              <li><b>Stability:</b> curvature filtering, curvature-aware steering smoothing, steering deadband and observer resets.</li>
+              <li><b>Integration:</b> rewrote Apollo's lateral control module in C++ with Eigen, then tuned it using real-time telemetry and CSV debugging.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>What we found</h4>
+            <ul>
+              <li>Lateral tracking was stable on straight segments.</li>
+              <li>On gentle to moderate curves, augmented LQG tracked better and rejected disturbances better than baseline LQG.</li>
+              <li>Sharp curvature transitions were the main source of steering oscillation.</li>
+              <li>Too much steering smoothing added control delay and could cause instability.</li>
+              <li>High-curvature and post-turn oscillations remain open problems. The tests showed a clear gap between optimal-control theory and deployment on a real vehicle.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="feature-tags">
+          <span>C++</span><span>Apollo</span><span>Eigen</span><span>LQR / LQG</span><span>Kalman filtering</span><span>State-space modelling</span><span>Vehicle dynamics</span><span>Real-time control</span>
+        </div>
+      </article>
+
       <div class="project-grid">
         <article class="content-card project-card tilt">
           <h3>Autonomous Robot with Jetson Nano</h3>

@@ -931,3 +931,107 @@ h3 {
 .selected-body {
   padding: 20px 22px 22px;
 }
+
+/* Featured project with real-vehicle videos */
+.feature-project {
+  margin-bottom: 28px;
+  padding: 30px;
+}
+
+.feature-head h3 {
+  margin: 6px 0 8px;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  line-height: 1.2;
+}
+
+.feature-head p {
+  max-width: 880px;
+  color: var(--muted);
+}
+
+.feature-meta {
+  color: #d8e4ff !important;
+  font-size: 0.95rem;
+}
+
+.feature-videos {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap: 14px;
+  margin: 22px 0;
+}
+
+.feature-videos figure {
+  margin: 0;
+}
+
+.feature-videos video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #000;
+}
+
+.feature-videos figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.feature-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.feature-columns h4 {
+  margin: 0 0 10px;
+  color: var(--cyan);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.feature-columns ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+.feature-columns b {
+  color: #d8e4ff;
+  font-weight: 600;
+}
+
+.feature-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.feature-tags span {
+  padding: 6px 12px;
+  border: 1px solid rgba(105, 230, 255, 0.22);
+  border-radius: 999px;
+  color: #d8e4ff;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 820px) {
+  .feature-project {
+    padding: 20px;
+  }
+
+  .feature-videos,
+  .feature-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
