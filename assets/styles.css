@@ -883,3 +883,51 @@ h3 {
   transform: rotate(8deg) scale(1.06);
   filter: drop-shadow(0 0 14px rgba(143, 124, 255, 0.55));
 }
+
+/* Selected work with figures */
+.selected-heading {
+  margin: 0 0 16px;
+  font-size: 1.1rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.selected-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 18px;
+  margin-bottom: 48px;
+}
+
+.selected-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(10, 18, 42, 0.7);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.selected-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(105, 230, 255, 0.45);
+}
+
+.selected-figure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 7;
+  padding: 14px;
+  background: #ffffff;
+}
+
+.selected-figure img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.selected-body {
+  padding: 20px 22px 22px;
+}

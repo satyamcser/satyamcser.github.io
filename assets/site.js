@@ -1,4 +1,59 @@
+// Selected works shown with a figure above the full list. Only entries with a figure are rendered.
+const selectedPublications = [
+  {
+    title: "AXE: AlpaSim E2E Closed Loop Challenge Technical Report",
+    venue: "Technical report, arXiv:2611.30511 · 2026",
+    note: "Innovation Award, NVIDIA AlpaSim E2E Closed Loop Challenge 2026 (Physical AI AV track)",
+    figure: "assets/figures/axe-pipeline.jpg",
+    figureAlt: "AXE pipeline: data curation and auto-labeling feed imitation-learning model development, refined with simulator-based RL in AlpaGym",
+    links: [
+      { url: "https://arxiv.org/abs/2611.30511", label: "Preprint →" },
+      { url: "https://nvidia-alpasime2eclosedloopchallenge2026.hf.space/?view=pai-finals#leaderboard", label: "Challenge results →" }
+    ]
+  },
+  {
+    title: "Koopman Spectral Dynamics for Interpretable and Predictive Semantic Drift in Language Models",
+    venue: "IEEE ICDM 2025 (A*) · 2025",
+    note: "First author · Presented",
+    figure: "", // add assets/figures/koopman-icdm.jpg to show this card
+    links: [{ url: "https://doi.org/10.1109/ICDM65498.2025.00068", label: "Paper →" }]
+  },
+  {
+    title: "EDL-HJAE: An Ensemble Deep Learning Framework for Multimodal Gait Analysis and Hip Joint Asymmetry Evaluation",
+    venue: "Multimedia Tools and Applications (SJR Q1) · 2026",
+    note: "Second author",
+    figure: "", // add assets/figures/edl-hjae.jpg to show this card
+    links: []
+  }
+];
+
+// Ordered by venue tier, then year (newest first), then citations:
+// A* conference > SCIE journals with an impact factor > award-winning work > SJR Q1 > SJR Q2 > other venues > SJR Q4.
 const fullPublications = [
+  {
+    title: "Koopman Spectral Dynamics for Interpretable and Predictive Semantic Drift in Language Models",
+    authors: "S. Mishra, V. Phung, P. Vu, S. Mishra, S. Mishra, V. Bijalwan, T. D. Tan",
+    venue: "IEEE International Conference on Data Mining, ICDM 2025, 605-612",
+    year: "2025",
+    citations: "",
+    note: "First author · IEEE ICDM 2025 (A*) · Presented"
+  },
+  {
+    title: "EDL-HJAE: An Ensemble Deep Learning Framework for Multimodal Gait Analysis and Hip Joint Asymmetry Evaluation",
+    authors: "A. M. Bijalwan, V. Bijalwan, S. Mishra, A. M. Khan",
+    venue: "Multimedia Tools and Applications",
+    year: "2026",
+    citations: "",
+    note: "SJR Q1 · Second author"
+  },
+  {
+    title: "LSTM Network-Based Accurate Greenhouse Temperature Forecasting through Privacy-Preserving Federated Learning",
+    authors: "P. A. Nguyen, T. Ha, S. Mishra, L. T. Kien, A. N. Le, D. H. Kim",
+    venue: "Human-centric Computing and Information Sciences, 16, 1-35",
+    year: "2026",
+    citations: "",
+    note: "SJR Q2"
+  },
   {
     title: "AXE: AlpaSim E2E Closed Loop Challenge Technical Report",
     authors: "J. Lim, S. Lee, S. Hwang, ..., S. Mishra, ..., D. Kum (KAIST AXE Lab, 23 authors)",
@@ -12,84 +67,12 @@ const fullPublications = [
     ]
   },
   {
-    title: "Automated Robot (Car) using Artificial Intelligence",
-    authors: "S. Mishra, C. S. Minh, H. T. Chuc, T. V. Long, T. T. Nguyen",
-    venue: "2021 International Seminar on Machine Learning, Optimization, and Data Science",
-    year: "2022",
-    citations: "27",
-    note: "First author"
-  },
-  {
-    title: "SATMeas - Object Detection and Measurement: Canny Edge Detection Algorithm",
-    authors: "L. T. T. Satyam Mishra",
-    venue: "Artificial Intelligence and Mobile Services, AIMS 2022, LNCS",
-    year: "2022",
-    citations: "26",
-    note: "SJR Q2"
-  },
-  {
-    title: "Using Security Metrics to Determine Security Program Effectiveness",
-    authors: "S. Mishra, P. T. Vi, V. M. Phuc, O. Damilola",
-    venue: "Human Factors in Cybersecurity",
-    year: "2022",
-    citations: "12",
-    note: "First author"
-  },
-  {
-    title: "KAN-PDEs: A Novel Approach to Solving Partial Differential Equations Using Kolmogorov-Arnold Networks, Enhanced Accuracy and Efficiency",
-    authors: "S. Yeo, P. A. Nguyen, A. N. Le, S. Mishra",
-    venue: "International Conference on Electrical and Electronics Engineering, 43-62",
-    year: "2024",
-    citations: "11",
-    note: ""
-  },
-  {
-    title: "Lightweight Authentication Encryption to Improve DTLS, Quark Combined with Overhearing to Prevent DoS and MITM on Low-Resource IoT Devices",
-    authors: "N. V. Tanh, Satyam Mishra, V. M. Phuc",
-    venue: "Internet of Things, ICIOT 2022, LNCS 13735, 108-122",
-    year: "2023",
-    citations: "10",
-    note: "First author"
-  },
-  {
-    title: "Integrating State-of-the-Art Face Recognition and Anti-Spoofing Techniques into Enterprise Information Systems",
-    authors: "S. Mishra, N. T. B. Thuy, C. D. Truong",
-    venue: "Artificial Intelligence and Mobile Services, AIMS 2023, 14202, 71-84",
-    year: "2023",
-    citations: "10",
-    note: "First author"
-  },
-  {
-    title: "Mitigating the Threat of Multi-Factor Authentication Bypass Through Man-in-the-Middle Attacks Using EvilGinx2",
-    authors: "S. Mishra, S. Mishra, Y. C. Toh, S. Mishra, P. T. Vi",
-    venue: "Creative Approaches Towards Development of Computing and Multidisciplinary IT Solutions",
-    year: "2024",
-    citations: "8",
-    note: ""
-  },
-  {
-    title: "User Interface Design and Usability in Information Systems",
-    authors: "N. V. Tanh, Phung Thao Vi, Satyam Mishra",
-    venue: "Creative Approaches Towards Development of Computing and Multidisciplinary IT Solutions",
-    year: "2024",
-    citations: "7",
-    note: ""
-  },
-  {
-    title: "VIS-NLP: Vaccination Inventory System for Justified User Using Natural Language Processing",
-    authors: "V. M. Phuc, S. Mishra, O. D. Igbagbo, L. T. Thanh",
-    venue: "Health Informatics and Biomedical Engineering Applications, AHFE 78",
-    year: "2023",
-    citations: "7",
-    note: ""
-  },
-  {
-    title: "BNIS-Bot Node Isolation Strategy to Prevent DoS Attacks: An Improved Overhearing Solution",
-    authors: "S. Mishra, N. Van Tanh, V. M. Phuc, O. D. Igbagbo",
-    venue: "6th International Conference on Computer Applications and Information Processing Technology",
-    year: "2023",
-    citations: "6",
-    note: "First author"
+    title: "Context-Controlled Question Generation for Adaptive Learning",
+    authors: "T. V. Phung, S. Mishra, V. Bijalwan, T. Duc-Tan, S. Mishra",
+    venue: "2025 International Conference on Electronics, AI and Computing, EAIC, 1-6",
+    year: "2025",
+    citations: "",
+    note: "Second author · Best Paper Award"
   },
   {
     title: "Immersive Virtual Painting: Pushing Boundaries in Real-Time Computer Vision using OpenCV with C++",
@@ -98,22 +81,6 @@ const fullPublications = [
     year: "2023",
     citations: "4",
     note: "SJR Q1 · First author"
-  },
-  {
-    title: "Advancing Online Education: An Artificial Intelligence Applied System for Monitoring and Improving Employee Engagement in Enterprise Information Systems",
-    authors: "N. T. Son, T. T. Hoang, S. Mishra, N. T. B. Thuy, T. H. Tam, C. D. Truong",
-    venue: "International Conference on Nature of Computation and Communication, 3-18",
-    year: "2023",
-    citations: "3",
-    note: ""
-  },
-  {
-    title: "Debugging Human Pose Estimation with Explainable AI",
-    authors: "M. Satyam, N. Le Anh",
-    venue: "Proceedings of the International Conference on Intelligent Systems and Data Science",
-    year: "2024",
-    citations: "3",
-    note: "First author"
   },
   {
     title: "DICKT: Deep Learning-Based Image Captioning using Keras and TensorFlow",
@@ -132,6 +99,14 @@ const fullPublications = [
     note: "SJR Q1"
   },
   {
+    title: "SATMeas - Object Detection and Measurement: Canny Edge Detection Algorithm",
+    authors: "L. T. T. Satyam Mishra",
+    venue: "Artificial Intelligence and Mobile Services, AIMS 2022, LNCS",
+    year: "2022",
+    citations: "26",
+    note: "SJR Q2"
+  },
+  {
     title: "SafeRL-Lite: A Lightweight, Explainable, and Constrained Reinforcement Learning Library",
     authors: "S. Mishra, P. T. Vi, S. Mishra, V. Bijalwan, V. B. Semwal, A. M. Khan",
     venue: "arXiv preprint arXiv:2506.17297",
@@ -140,6 +115,46 @@ const fullPublications = [
     note: "First author · Open-source library",
     url: "https://pypi.org/project/saferl-lite/",
     linkLabel: "View on PyPI →"
+  },
+  {
+    title: "Exploring the Temporal Dynamics and Causal Interactions Between the Amygdala and vmPFC",
+    authors: "W. Su, S. Mishra, A. Bijalwan",
+    venue: "Biomedical Informatics and Smart Healthcare 1(1), 27-34",
+    year: "2025",
+    citations: "",
+    note: ""
+  },
+  {
+    title: "KAN-PDEs: A Novel Approach to Solving Partial Differential Equations Using Kolmogorov-Arnold Networks, Enhanced Accuracy and Efficiency",
+    authors: "S. Yeo, P. A. Nguyen, A. N. Le, S. Mishra",
+    venue: "International Conference on Electrical and Electronics Engineering, 43-62",
+    year: "2024",
+    citations: "11",
+    note: ""
+  },
+  {
+    title: "Mitigating the Threat of Multi-Factor Authentication Bypass Through Man-in-the-Middle Attacks Using EvilGinx2",
+    authors: "S. Mishra, S. Mishra, Y. C. Toh, S. Mishra, P. T. Vi",
+    venue: "Creative Approaches Towards Development of Computing and Multidisciplinary IT Solutions",
+    year: "2024",
+    citations: "8",
+    note: ""
+  },
+  {
+    title: "User Interface Design and Usability in Information Systems",
+    authors: "N. V. Tanh, Phung Thao Vi, Satyam Mishra",
+    venue: "Creative Approaches Towards Development of Computing and Multidisciplinary IT Solutions",
+    year: "2024",
+    citations: "7",
+    note: ""
+  },
+  {
+    title: "Debugging Human Pose Estimation with Explainable AI",
+    authors: "M. Satyam, N. Le Anh",
+    venue: "Proceedings of the International Conference on Intelligent Systems and Data Science",
+    year: "2024",
+    citations: "3",
+    note: "First author"
   },
   {
     title: "STEDSDR: Simulated Testing and Evaluation of Drone Surveillance for Disaster Response",
@@ -166,12 +181,92 @@ const fullPublications = [
     note: ""
   },
   {
+    title: "AVFD: Autonomous Vision-Based Fleet Management for Drone Delivery Optimization in E-Commerce",
+    authors: "V. D. Trung, P. A. Nguyen, T. Y. Chi, P. T. Vi, S. Mishra, L. A. Ngoc",
+    venue: "Unmanned Aircraft Systems, 181-223",
+    year: "2024",
+    citations: "",
+    note: ""
+  },
+  {
+    title: "Intelligence Applied System for Monitoring and Improving Employee Engagement in Enterprise Information Systems",
+    authors: "N. T. Son, T. T. Hoang, S. Mishra",
+    venue: "Nature of Computation and Communication, 3",
+    year: "2024",
+    citations: "",
+    note: ""
+  },
+  {
+    title: "Lightweight Authentication Encryption to Improve DTLS, Quark Combined with Overhearing to Prevent DoS and MITM on Low-Resource IoT Devices",
+    authors: "N. V. Tanh, Satyam Mishra, V. M. Phuc",
+    venue: "Internet of Things, ICIOT 2022, LNCS 13735, 108-122",
+    year: "2023",
+    citations: "10",
+    note: "First author"
+  },
+  {
+    title: "Integrating State-of-the-Art Face Recognition and Anti-Spoofing Techniques into Enterprise Information Systems",
+    authors: "S. Mishra, N. T. B. Thuy, C. D. Truong",
+    venue: "Artificial Intelligence and Mobile Services, AIMS 2023, 14202, 71-84",
+    year: "2023",
+    citations: "10",
+    note: "First author"
+  },
+  {
+    title: "VIS-NLP: Vaccination Inventory System for Justified User Using Natural Language Processing",
+    authors: "V. M. Phuc, S. Mishra, O. D. Igbagbo, L. T. Thanh",
+    venue: "Health Informatics and Biomedical Engineering Applications, AHFE 78",
+    year: "2023",
+    citations: "7",
+    note: ""
+  },
+  {
+    title: "BNIS-Bot Node Isolation Strategy to Prevent DoS Attacks: An Improved Overhearing Solution",
+    authors: "S. Mishra, N. Van Tanh, V. M. Phuc, O. D. Igbagbo",
+    venue: "6th International Conference on Computer Applications and Information Processing Technology",
+    year: "2023",
+    citations: "6",
+    note: "First author"
+  },
+  {
+    title: "Advancing Online Education: An Artificial Intelligence Applied System for Monitoring and Improving Employee Engagement in Enterprise Information Systems",
+    authors: "N. T. Son, T. T. Hoang, S. Mishra, N. T. B. Thuy, T. H. Tam, C. D. Truong",
+    venue: "International Conference on Nature of Computation and Communication, 3-18",
+    year: "2023",
+    citations: "3",
+    note: ""
+  },
+  {
     title: "Detecting Stroke in Human Beings Using Machine Learning",
     authors: "O. D. Igbagbo, S. Mishra, V. M. Phuc, L. Trung, P. H. Y. Thanh",
     venue: "Health Informatics and Biomedical Engineering Applications 78, 95",
     year: "2023",
     citations: "1",
     note: ""
+  },
+  {
+    title: "PBC-ML: Predicting Breast Cancer in Humans using Machine Learning Approach",
+    authors: "D. Oni, S. Mishra, V. M. Phuc, L. Nguyen",
+    venue: "Health Informatics and Biomedical Engineering Applications 78",
+    year: "2023",
+    citations: "",
+    note: ""
+  },
+  {
+    title: "Automated Robot (Car) using Artificial Intelligence",
+    authors: "S. Mishra, C. S. Minh, H. T. Chuc, T. V. Long, T. T. Nguyen",
+    venue: "2021 International Seminar on Machine Learning, Optimization, and Data Science",
+    year: "2022",
+    citations: "27",
+    note: "First author"
+  },
+  {
+    title: "Using Security Metrics to Determine Security Program Effectiveness",
+    authors: "S. Mishra, P. T. Vi, V. M. Phuc, O. Damilola",
+    venue: "Human Factors in Cybersecurity",
+    year: "2022",
+    citations: "12",
+    note: "First author"
   },
   {
     title: "Attention Is a Functor: Enforcing Categorical Structure in Transformers",
@@ -204,70 +299,6 @@ const fullPublications = [
     year: "2026",
     citations: "",
     note: "SJR Q4"
-  },
-  {
-    title: "EDL-HJAE: An Ensemble Deep Learning Framework for Multimodal Gait Analysis and Hip Joint Asymmetry Evaluation",
-    authors: "A. M. Bijalwan, V. Bijalwan, S. Mishra, A. M. Khan",
-    venue: "Multimedia Tools and Applications",
-    year: "2026",
-    citations: "",
-    note: "SJR Q1 · Second author"
-  },
-  {
-    title: "Koopman Spectral Dynamics for Interpretable and Predictive Semantic Drift in Language Models",
-    authors: "S. Mishra, V. Phung, P. Vu, S. Mishra, S. Mishra, V. Bijalwan, T. D. Tan",
-    venue: "IEEE International Conference on Data Mining, ICDM 2025, 605-612",
-    year: "2025",
-    citations: "",
-    note: "First author · IEEE ICDM 2025 (A*) · Presented"
-  },
-  {
-    title: "Exploring the Temporal Dynamics and Causal Interactions Between the Amygdala and vmPFC",
-    authors: "W. Su, S. Mishra, A. Bijalwan",
-    venue: "Biomedical Informatics and Smart Healthcare 1(1), 27-34",
-    year: "2025",
-    citations: "",
-    note: ""
-  },
-  {
-    title: "Context-Controlled Question Generation for Adaptive Learning",
-    authors: "T. V. Phung, S. Mishra, V. Bijalwan, T. Duc-Tan, S. Mishra",
-    venue: "2025 International Conference on Electronics, AI and Computing, EAIC, 1-6",
-    year: "2025",
-    citations: "",
-    note: "Second author · Best Paper Award"
-  },
-  {
-    title: "AVFD: Autonomous Vision-Based Fleet Management for Drone Delivery Optimization in E-Commerce",
-    authors: "V. D. Trung, P. A. Nguyen, T. Y. Chi, P. T. Vi, S. Mishra, L. A. Ngoc",
-    venue: "Unmanned Aircraft Systems, 181-223",
-    year: "2024",
-    citations: "",
-    note: ""
-  },
-  {
-    title: "Intelligence Applied System for Monitoring and Improving Employee Engagement in Enterprise Information Systems",
-    authors: "N. T. Son, T. T. Hoang, S. Mishra",
-    venue: "Nature of Computation and Communication, 3",
-    year: "2024",
-    citations: "",
-    note: ""
-  },
-  {
-    title: "PBC-ML: Predicting Breast Cancer in Humans using Machine Learning Approach",
-    authors: "D. Oni, S. Mishra, V. M. Phuc, L. Nguyen",
-    venue: "Health Informatics and Biomedical Engineering Applications 78",
-    year: "2023",
-    citations: "",
-    note: ""
-  },
-  {
-    title: "LSTM Network-Based Accurate Greenhouse Temperature Forecasting through Privacy-Preserving Federated Learning",
-    authors: "P. A. Nguyen, T. Ha, S. Mishra, L. T. Kien, A. N. Le, D. H. Kim",
-    venue: "Human-centric Computing and Information Sciences, 16, 1-35",
-    year: "2026",
-    citations: "",
-    note: "SJR Q2"
   }
 ];
 
@@ -446,6 +477,35 @@ const makeEl = (tag, className, text) => {
   if (text !== undefined && text !== null) el.textContent = text;
   return el;
 };
+
+function renderSelected(items, containerId) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.innerHTML = "";
+  items.filter((item) => item.figure).forEach((item) => {
+    const article = makeEl("article", "selected-card");
+    const fig = makeEl("div", "selected-figure");
+    const img = document.createElement("img");
+    img.src = item.figure;
+    img.alt = item.figureAlt || item.title;
+    fig.appendChild(img);
+    article.appendChild(fig);
+    const body = makeEl("div", "selected-body");
+    body.appendChild(makeEl("h3", "publication-title", item.title));
+    body.appendChild(makeEl("p", "publication-meta", item.venue));
+    if (item.note) body.appendChild(makeEl("p", "publication-note", item.note));
+    (item.links || []).forEach((l) => {
+      const link = makeEl("a", "stack-link", l.label || "View →");
+      link.href = l.url;
+      link.target = "_blank";
+      link.rel = "noreferrer";
+      link.style.marginRight = "1.25rem";
+      body.appendChild(link);
+    });
+    article.appendChild(body);
+    container.appendChild(article);
+  });
+}
 
 function renderPublications(items, containerId) {
   const container = document.getElementById(containerId);
@@ -714,6 +774,7 @@ function setupCounters() {
   });
 }
 
+renderSelected(selectedPublications, "selected-publications");
 renderPublications(fullPublications, "full-publications");
 renderPublications(preprints, "preprint-publications");
 renderStack(patents, "patent-list");
