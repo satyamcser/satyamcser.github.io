@@ -24,36 +24,76 @@ const C = {
   body: 0xffffff
 };
 
-function edged(geo, edge, fill = C.body) {
+// Lit, solid materials in the style of a collaborative industrial arm:
+// white shells, graphite joint housings and a teal accent band at each joint.
+const MAT = {
+  shell: new THREE.MeshStandardMaterial({ color: 0xf4f5f6, roughness: 0.32, metalness: 0.05 }),
+  dark: new THREE.MeshStandardMaterial({ color: 0x2b3440, roughness: 0.45, metalness: 0.35 }),
+  accent: new THREE.MeshStandardMaterial({ color: C.cyan, roughness: 0.4, metalness: 0.1 })
+};
+
+function solid(geo, mat) {
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  return mesh;
+}
+
+function joint(radius) {
   const group = new THREE.Group();
-  group.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: fill })));
-  group.add(new THREE.LineSegments(
-    new THREE.EdgesGeometry(geo, 25),
-    new THREE.LineBasicMaterial({ color: edge, transparent: true, opacity: 0.95 })
-  ));
+  const geo = new THREE.CylinderGeometry(radius, radius, radius * 1.5, 40);
+  geo.rotateZ(Math.PI / 2);
+  group.add(solid(geo, MAT.dark));
+  [-1, 1].forEach((side) => {
+    const capGeo = new THREE.CylinderGeometry(radius * 0.72, radius * 0.72, 0.02, 40);
+    capGeo.rotateZ(Math.PI / 2);
+    const cap = solid(capGeo, MAT.accent);
+    cap.position.x = side * radius * 0.76;
+    group.add(cap);
+  });
   return group;
 }
 
-function joint(radius, color) {
-  const geo = new THREE.CylinderGeometry(radius, radius, radius * 1.5, 20);
-  geo.rotateZ(Math.PI / 2);
-  return edged(geo, color);
+function link(radius, length) {
+  return solid(new THREE.CapsuleGeometry(radius, Math.max(0.05, length - radius * 2), 10, 28), MAT.shell);
 }
 
 function start() {
   stage.classList.add("has-robot");
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0xffffff, 9, 18);
+  scene.fog = new THREE.Fog(0xf6f7f6, 10, 20);
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 50);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   renderer.setClearColor(0xffffff, 0);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xd6dbd8, 1.6));
+  const key = new THREE.DirectionalLight(0xffffff, 2.2);
+  key.position.set(4, 7, 3);
+  key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.camera.left = -4; key.shadow.camera.right = 4;
+  key.shadow.camera.top = 4; key.shadow.camera.bottom = -4;
+  key.shadow.radius = 4;
+  key.shadow.bias = -0.0005;
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(0xdff5f1, 0.8);
+  rim.position.set(-5, 3, -4);
+  scene.add(rim);
+  const shadowFloor = new THREE.Mesh(new THREE.CircleGeometry(4.2, 64), new THREE.ShadowMaterial({ opacity: 0.16 }));
+  shadowFloor.rotation.x = -Math.PI / 2;
+  shadowFloor.receiveShadow = true;
+  scene.add(shadowFloor);
 
   // Workspace floor: polar grid and reach circle.
   const floor = new THREE.Group();
   const polar = new THREE.PolarGridHelper(3.4, 12, 6, 64, C.cyan, C.cyan);
   polar.material.transparent = true;
-  polar.material.opacity = 0.18;
+  polar.material.opacity = 0.1;
   floor.add(polar);
   const reach = new THREE.Mesh(
     new THREE.RingGeometry(2.72, 2.76, 96),
@@ -66,8 +106,8 @@ function start() {
 
   // Parts on the floor for the arm to "pick".
   const parts = [];
-  [[1.9, 0.9, C.green], [-1.4, 1.7, C.pink], [0.4, -2.1, C.cyan]].forEach(([x, z, color]) => {
-    const part = edged(new THREE.BoxGeometry(0.34, 0.34, 0.34), color);
+  [[1.7, 0.8, C.green], [-1.3, 1.5, C.pink], [0.4, -1.9, C.cyan]].forEach(([x, z, color]) => {
+    const part = solid(new THREE.BoxGeometry(0.34, 0.34, 0.34), new THREE.MeshStandardMaterial({ color, roughness: 0.55 }));
     part.position.set(x, 0.17, z);
     scene.add(part);
     parts.push(part);
@@ -80,9 +120,9 @@ function start() {
   const L3 = 0.5;
 
   const base = new THREE.Group();
-  const plinth = edged(new THREE.CylinderGeometry(0.62, 0.72, 0.3, 32), C.cyan);
+  const plinth = solid(new THREE.CylinderGeometry(0.62, 0.72, 0.3, 48), MAT.dark);
   plinth.position.y = 0.15;
-  const turret = edged(new THREE.CylinderGeometry(0.42, 0.48, H - 0.3, 24), C.cyan);
+  const turret = solid(new THREE.CylinderGeometry(0.4, 0.46, H - 0.3, 48), MAT.shell);
   turret.position.y = 0.3 + (H - 0.3) / 2;
   scene.add(plinth);
   base.add(turret);
@@ -90,28 +130,28 @@ function start() {
 
   const shoulder = new THREE.Group();
   shoulder.position.y = H;
-  shoulder.add(joint(0.3, C.green));
-  const link1 = edged(new THREE.BoxGeometry(0.26, L1, 0.3), C.cyan);
+  shoulder.add(joint(0.3));
+  const link1 = link(0.15, L1);
   link1.position.y = L1 / 2;
   shoulder.add(link1);
   base.add(shoulder);
 
   const elbow = new THREE.Group();
   elbow.position.y = L1;
-  elbow.add(joint(0.24, C.green));
-  const link2 = edged(new THREE.BoxGeometry(0.2, L2, 0.24), C.cyan);
+  elbow.add(joint(0.24));
+  const link2 = link(0.12, L2);
   link2.position.y = L2 / 2;
   elbow.add(link2);
   shoulder.add(elbow);
 
   const wrist = new THREE.Group();
   wrist.position.y = L2;
-  wrist.add(joint(0.17, C.green));
-  const palm = edged(new THREE.BoxGeometry(0.42, 0.14, 0.2), C.violet);
+  wrist.add(joint(0.17));
+  const palm = solid(new THREE.BoxGeometry(0.42, 0.14, 0.2), MAT.dark);
   palm.position.y = 0.2;
   wrist.add(palm);
   const fingers = [-1, 1].map((side) => {
-    const finger = edged(new THREE.BoxGeometry(0.06, 0.3, 0.14), C.violet);
+    const finger = solid(new THREE.BoxGeometry(0.06, 0.3, 0.14), MAT.dark);
     finger.position.set(side * 0.14, 0.38, 0);
     wrist.add(finger);
     return finger;
@@ -131,7 +171,7 @@ function start() {
   target.add(targetRing);
   const drop = new THREE.Line(
     new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 3, 0)]),
-    new THREE.LineDashedMaterial({ color: C.pink, dashSize: 0.08, gapSize: 0.08, transparent: true, opacity: 0.6 })
+    new THREE.LineDashedMaterial({ color: C.pink, dashSize: 0.08, gapSize: 0.08, transparent: true, opacity: 0.3 })
   );
   drop.computeLineDistances();
   target.add(drop);
@@ -245,7 +285,7 @@ function start() {
     const h = stage.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    const dist = camera.aspect < 0.9 ? 8.6 : 7.3;
+    const dist = camera.aspect < 0.9 ? 9.4 : 8.2;
     camera.position.set(dist * 0.62, dist * 0.5, dist * 0.6);
     camera.lookAt(0, 1.2, 0);
     camera.updateProjectionMatrix();

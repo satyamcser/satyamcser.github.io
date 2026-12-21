@@ -546,6 +546,13 @@ html.has-3d .hud {
   font-size: 0.72rem;
   text-align: center;
   pointer-events: none;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.88);
 }
 
 /* Five metric cards */

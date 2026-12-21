@@ -113,55 +113,65 @@ function sideDecal(text) {
 
 function extrudeProfile(points, width) {
   const shape = new THREE.Shape(points.map(([u, v]) => new THREE.Vector2(u, v)));
-  const geo = new THREE.ExtrudeGeometry(shape, { depth: width, bevelEnabled: false });
+  const bevel = 0.07;
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth: width - bevel * 2, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel * 0.6, bevelSegments: 4, curveSegments: 6
+  });
   geo.rotateY(-Math.PI / 2); // profile u -> car z (front is -z), depth -> car x
-  geo.translate(width / 2, 0, 0);
+  geo.translate(width / 2 - bevel, 0, 0);
+  geo.computeVertexNormals();
   return geo;
 }
 
-function makeSUV(edgeColor) {
+function makeSUV() {
   const car = new THREE.Group();
   const W = 1.86;
   const bodyGeo = extrudeProfile([
-    [-2.25, 0.32], [-2.25, 0.78], [-2.08, 0.96], [-0.98, 1.08], [-0.28, 1.6],
-    [1.6, 1.58], [2.14, 1.12], [2.25, 0.96], [2.25, 0.32]
+    [-2.25, 0.36], [-2.25, 0.86], [-2.1, 1.02], [-1.0, 1.14], [-0.34, 1.64],
+    [1.58, 1.68], [2.16, 1.36], [2.25, 1.06], [2.25, 0.36]
   ], W);
-  car.add(new THREE.Mesh(bodyGeo, new THREE.MeshBasicMaterial({ color: COLORS.body })));
-  car.add(new THREE.LineSegments(new THREE.EdgesGeometry(bodyGeo, 20), lineMaterial(edgeColor, 0.95)));
+  const paint = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.35, metalness: 0.0 });
+  car.add(new THREE.Mesh(bodyGeo, paint));
+  // dark lower cladding, as on the real SUV
+  const clad = new THREE.Mesh(
+    extrudeProfile([[-2.27, 0.32], [-2.27, 0.56], [2.27, 0.56], [2.27, 0.32]], W + 0.03),
+    new THREE.MeshStandardMaterial({ color: 0x262b31, roughness: 0.7 })
+  );
+  car.add(clad);
 
   // glasshouse, slightly proud of the body so it reads from every angle
-  const glassGeo = extrudeProfile([[-0.9, 1.12], [-0.3, 1.54], [1.52, 1.52], [2.02, 1.14]], W + 0.02);
-  car.add(new THREE.Mesh(glassGeo, new THREE.MeshBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.55 })));
+  const glassGeo = extrudeProfile([[-0.94, 1.17], [-0.37, 1.58], [1.52, 1.62], [2.05, 1.33], [2.05, 1.17]], W + 0.02);
+  car.add(new THREE.Mesh(glassGeo, new THREE.MeshStandardMaterial({ color: 0x1c2530, roughness: 0.08, metalness: 0.6 })));
 
   // roof rails (the LiDAR puck is added on top in the scene)
-  const rail = new THREE.MeshBasicMaterial({ color: 0x475569 });
+  const rail = new THREE.MeshStandardMaterial({ color: 0x3a424c, roughness: 0.4, metalness: 0.6 });
   [-0.72, 0.72].forEach((x) => {
     const r = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 1.7), rail);
-    r.position.set(x, 1.64, 0.62);
+    r.position.set(x, 1.72, 0.62);
     car.add(r);
   });
 
   // wheels
-  const wheelGeo = new THREE.CylinderGeometry(0.38, 0.38, 0.28, 18);
+  const wheelGeo = new THREE.CylinderGeometry(0.43, 0.43, 0.3, 32);
   wheelGeo.rotateZ(Math.PI / 2);
-  const tyre = new THREE.MeshBasicMaterial({ color: 0x1f2937 });
-  const hub = new THREE.MeshBasicMaterial({ color: 0xcbd5e1 });
+  const tyre = new THREE.MeshStandardMaterial({ color: 0x1b1f24, roughness: 0.85 });
+  const hub = new THREE.MeshStandardMaterial({ color: 0xb8c0c8, roughness: 0.3, metalness: 0.8 });
   [[-0.88, -1.38], [0.88, -1.38], [-0.88, 1.36], [0.88, 1.36]].forEach(([x, z]) => {
     const w = new THREE.Mesh(wheelGeo, tyre);
-    w.position.set(x, 0.38, z);
-    const h = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.3, 12).rotateZ(Math.PI / 2), hub);
+    w.position.set(x * 1.02, 0.43, z);
+    const h = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.33, 24).rotateZ(Math.PI / 2), hub);
     h.position.copy(w.position);
     car.add(w, h);
   });
 
   // lights
-  const tail = new THREE.MeshBasicMaterial({ color: 0xdc2626 });
+  const tail = new THREE.MeshStandardMaterial({ color: 0xc81e1e, emissive: 0x7f1010, roughness: 0.3 });
   [-0.68, 0.68].forEach((x) => {
     const light = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.08, 0.04), tail);
     light.position.set(x, 1.0, 2.26);
     car.add(light);
   });
-  const head = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
+  const head = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xe6f6f3, roughness: 0.2 });
   const drl = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.05, 0.04), head);
   drl.position.set(0, 0.9, -2.2);
   car.add(drl);
@@ -169,9 +179,9 @@ function makeSUV(edgeColor) {
   // door lettering on both sides
   const decal = sideDecal("AXE LAB  KAIST");
   [1, -1].forEach((side) => {
-    const plane = new THREE.Mesh(new THREE.PlaneGeometry(1.75, 0.33), decal);
+    const plane = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 0.38), decal);
     plane.rotation.y = side * Math.PI / 2;
-    plane.position.set(side * (W / 2 + 0.012), 0.74, -0.15);
+    plane.position.set(side * (W / 2 + 0.03), 0.86, -0.15);
     car.add(plane);
   });
   return car;
@@ -315,15 +325,20 @@ function start() {
   }
 
   // Ego vehicle with spinning LiDAR, headlight beams and underglow.
-  const ego = makeSUV(COLORS.cyan);
+  const ego = makeSUV();
+  // Lights only affect the ego SUV (everything else uses unlit materials).
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xdde3e0, 2.3));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+  sun.position.set(6, 10, 4);
+  scene.add(sun);
   const puck = edgedBox(0.5, 0.22, 0.5, 0xe2e5e0, COLORS.green);
-  puck.position.set(0, 1.72, 0.3);
+  puck.position.set(0, 1.8, 0.3);
   const ring = new THREE.Mesh(
     new THREE.TorusGeometry(0.34, 0.025, 6, 32),
     new THREE.MeshBasicMaterial({ color: COLORS.green })
   );
   ring.rotation.x = Math.PI / 2;
-  ring.position.set(0, 1.74, 0.3);
+  ring.position.set(0, 1.82, 0.3);
   ego.add(puck, ring);
 
   const beamMat = new THREE.MeshBasicMaterial({
