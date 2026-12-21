@@ -1369,8 +1369,8 @@ section.autonomy-section { display: block; }
 }
 .metric-card > span:last-child { white-space: nowrap; }
 
-/* Animated contour lines behind the content below the hero (assets/contours.js). */
-#contour-bg {
+/* Animated bird's-eye road network behind the content below the hero (assets/bev-bg.js). */
+#bev-bg {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -1380,7 +1380,7 @@ section.autonomy-section { display: block; }
   opacity: 0;
   transition: opacity 300ms linear;
 }
-/* Let the contours show faintly through the tinted bands. */
+/* Let the background show faintly through the tinted bands. */
 .band {
   background: rgba(243, 246, 245, 0.72);
   box-shadow: 0 0 0 100vmax rgba(243, 246, 245, 0.72);
