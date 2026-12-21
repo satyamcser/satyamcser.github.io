@@ -1298,3 +1298,73 @@ textarea {
   text-underline-offset: 3px;
 }
 
+
+
+/* Design review, Dec 2026 */
+/* Sensors-to-steering: a plain four-step pipeline instead of the glowing layer stack. */
+section.autonomy-section { display: block; }
+.autonomy-copy { max-width: 760px; }
+.pipeline {
+  list-style: none;
+  margin: 36px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  counter-reset: none;
+}
+.pipeline li {
+  position: relative;
+  padding-top: 16px;
+  border-top: 2px solid var(--text);
+}
+.pipeline li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: -28px;
+  width: 28px;
+  height: 2px;
+  background: var(--line);
+}
+.pipeline h3 { margin: 0; font-size: 1.15rem; }
+.pipeline p { margin: 8px 0 0; color: var(--muted); }
+@media (max-width: 760px) {
+  .pipeline { grid-template-columns: 1fr 1fr; gap: 22px; }
+  .pipeline li::after { display: none; }
+}
+
+/* Publications: year is already in the venue line; citations as quiet text. */
+.publication-badges { align-self: start; text-align: right; }
+.pub-cites {
+  display: inline-block;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+@media (max-width: 760px) { .publication-badges { text-align: left; margin-top: 4px; } }
+
+/* Awards: plain rows, no glowing dots or connector line. */
+.timeline::before, .timeline-dot { display: none; }
+.timeline-item { padding-left: 0; }
+
+/* Contact: square buttons that match the hero, no blurred gradients. */
+.contact-card { background: transparent; }
+.contact-links a {
+  border-radius: 0;
+  padding: 10px 16px;
+  color: var(--text);
+  background: #f1f4f3;
+}
+.contact-links a:first-child { background: var(--cyan); border-color: var(--cyan); color: #fff; }
+
+/* Project cards: no forced height, which left large empty gaps. */
+.research-card, .project-card { min-height: 0; }
+
+/* No animated scroll cue; metrics stay on one row on phones. */
+.scroll-cue { display: none !important; }
+@media (max-width: 760px) {
+  .metrics { grid-template-columns: repeat(3, 1fr) !important; gap: 18px !important; }
+}
+.metric-card > span:last-child { white-space: nowrap; }

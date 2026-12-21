@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" />
-  <link rel="stylesheet" href="assets/styles.css?v=11" />
-  <link rel="stylesheet" href="assets/scene.css?v=11" />
+  <link rel="stylesheet" href="assets/styles.css?v=12" />
+  <link rel="stylesheet" href="assets/scene.css?v=12" />
 
   <script type="application/ld+json">
   {
@@ -230,26 +230,18 @@
     </section>
 
     <section id="autonomy" class="section-padding autonomy-section">
-      <div class="stack3d-stage">
-        <ol class="stack3d" aria-label="Autonomous driving stack">
-          <li class="layer layer-perception" style="--i: 0"><span class="layer-tag">L1</span><strong>Perception</strong><em>sensors, detection, BEV</em></li>
-          <li class="layer layer-prediction" style="--i: 1"><span class="layer-tag">L2</span><strong>Prediction</strong><em>agents, motion, intent</em></li>
-          <li class="layer layer-planning" style="--i: 2"><span class="layer-tag">L3</span><strong>Planning</strong><em>end-to-end, latent states</em></li>
-          <li class="layer layer-control" style="--i: 3"><span class="layer-tag">L4</span><strong>Control</strong><em>trajectory, actuation</em></li>
-        </ol>
-      </div>
       <div class="autonomy-copy">
         <h2>From sensors to steering</h2>
         <p>
           My PhD research at KAIST AXE Lab focuses on end-to-end planning for autonomous driving: how planners represent the world in their latent states, and how those representations connect to control architectures for self-driving systems.
         </p>
-        <ul class="autonomy-list">
-          <li><span>L1</span>Perceiving the scene from cameras and LiDAR</li>
-          <li><span>L2</span>Anticipating how surrounding agents will move</li>
-          <li><span>L3</span>Planning safe, interpretable trajectories</li>
-          <li><span>L4</span>Turning plans into stable vehicle control</li>
-        </ul>
       </div>
+      <ol class="pipeline" aria-label="Autonomous driving stack">
+        <li><h3>Perception</h3><p>Perceiving the scene from cameras and LiDAR.</p></li>
+        <li><h3>Prediction</h3><p>Anticipating how surrounding agents will move.</p></li>
+        <li><h3>Planning</h3><p>Planning safe, interpretable trajectories from latent states.</p></li>
+        <li><h3>Control</h3><p>Turning plans into stable steering and speed control.</p></li>
+      </ol>
     </section>
 
     <section id="robotics" class="band section-padding robotics-section">
@@ -495,9 +487,9 @@
     <a href="#top">Back to top</a>
   </footer>
 
-  <script src="assets/site.js?v=11"></script>
-  <script type="module" src="assets/scene.js?v=11"></script>
-  <script type="module" src="assets/robot.js?v=11"></script>
-  <script type="module" src="assets/lqg-demo.js?v=11"></script>
+  <script src="assets/site.js?v=12"></script>
+  <script type="module" src="assets/scene.js?v=12"></script>
+  <script type="module" src="assets/robot.js?v=12"></script>
+  <script type="module" src="assets/lqg-demo.js?v=12"></script>
 </body>
 </html>

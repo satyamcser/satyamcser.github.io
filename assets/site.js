@@ -532,8 +532,7 @@ function renderPublications(items, containerId) {
     });
 
     const badges = makeEl("div", "publication-badges");
-    badges.appendChild(makeEl("span", "badge", item.year));
-    if (item.citations) badges.appendChild(makeEl("span", "badge violet", `${item.citations} cites`));
+    if (item.citations) badges.appendChild(makeEl("span", "pub-cites", `${item.citations} citation${item.citations === 1 ? "" : "s"}`));
 
     article.appendChild(body);
     article.appendChild(badges);
@@ -786,8 +785,7 @@ renderStack(books, "book-list");
 setupTabs();
 setupNavigation();
 // Hover tilt removed with the card redesign.
-// Scroll-fade entrances removed: content is visible immediately.
-setupCounters();
+// Scroll-fade entrances and count-up numbers removed: content is visible immediately.
 // The 3D scene (assets/scene.js) loads as a module; fall back to the 2D canvas if it never starts.
 window.addEventListener("load", () => {
   if (!window.__scene3d) setupCanvas();

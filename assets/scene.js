@@ -809,8 +809,9 @@ function start() {
     const wide = camera.aspect < 1 ? 1.35 : 1;
     pointer.x += (pointer.tx - pointer.x) * 0.05;
     pointer.y += (pointer.ty - pointer.y) * 0.05;
-    chasePos.set(ex * 0.55 + pointer.x * 2.4 + Math.sin(time * 0.3) * 0.4, 3.3 * wide - pointer.y * 1.2, 9.5 * wide);
-    chaseLook.set(ex * 0.8 + pointer.x * 1.2, 0.9, -12);
+    const side = camera.aspect > 1.25 ? 1 : 0;
+    chasePos.set(ex * 0.55 + 5.5 * side + pointer.x * 2.4 + Math.sin(time * 0.3) * 0.4, (side ? 4.3 : 3.3) * wide - pointer.y * 1.2, (side ? 13 : 9.5) * wide);
+    chaseLook.set(ex * 0.8 + 1.5 * side + pointer.x * 1.2, 0.9, -12);
     bevPos.set(ex * 0.3 + pointer.x * 3, 44 * wide, 9 + Math.sin(time * 0.15) * 2);
     bevLook.set(ex * 0.3, 0, -8);
     camPos.lerpVectors(chasePos, bevPos, p);
@@ -864,7 +865,7 @@ function start() {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     // On wide screens, frame the ego car in the open lower-right area below the portrait card.
-    if (w / h > 1.25 && w > 1080) camera.setViewOffset(w, h, -w * 0.2, -h * 0.13, w, h);
+    if (w / h > 1.25 && w > 1080) camera.setViewOffset(w, h, -w * 0.38, -h * 0.24, w, h);
     else camera.clearViewOffset();
     camera.updateProjectionMatrix();
   }
