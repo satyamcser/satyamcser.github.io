@@ -1368,3 +1368,20 @@ section.autonomy-section { display: block; }
   .metrics { grid-template-columns: repeat(3, 1fr) !important; gap: 18px !important; }
 }
 .metric-card > span:last-child { white-space: nowrap; }
+
+/* Animated contour lines behind the content below the hero (assets/contours.js). */
+#contour-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms linear;
+}
+/* Let the contours show faintly through the tinted bands. */
+.band {
+  background: rgba(243, 246, 245, 0.72);
+  box-shadow: 0 0 0 100vmax rgba(243, 246, 245, 0.72);
+}

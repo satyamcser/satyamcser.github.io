@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" />
-  <link rel="stylesheet" href="assets/styles.css?v=13" />
-  <link rel="stylesheet" href="assets/scene.css?v=13" />
+  <link rel="stylesheet" href="assets/styles.css?v=14" />
+  <link rel="stylesheet" href="assets/scene.css?v=14" />
 
   <script type="application/ld+json">
   {
@@ -55,6 +55,7 @@
 <body>
   <canvas id="scene-3d" aria-hidden="true"></canvas>
   <canvas id="neural-canvas" aria-hidden="true"></canvas>
+  <canvas id="contour-bg" aria-hidden="true"></canvas>
   <div class="scene-scrim" aria-hidden="true"></div>
 
   <header class="site-header" id="top">
@@ -283,25 +284,9 @@
 
     <section id="publications" class="section-padding">
       <div class="section-heading centered">
-        <h2>Full publications and manuscripts</h2>
-        <p>Citation counts and metrics from Google Scholar, updated December 2026.</p>
+        <h2>Selected publications</h2>
       </div>
-
-      <h3 class="selected-heading">Selected work</h3>
       <div id="selected-publications" class="selected-grid"></div>
-
-      <div class="tabs" role="tablist" aria-label="Publication categories">
-        <button class="tab active" type="button" data-tab="full">Full Publications</button>
-        <button class="tab" type="button" data-tab="preprints">Preprints / Under Review</button>
-      </div>
-
-      <div class="publication-tools">
-        <label class="search-label" for="publication-search">Search publications</label>
-        <input id="publication-search" type="search" placeholder="Search by title, venue, year, or author..." />
-      </div>
-
-      <div id="full-publications" class="publication-list tab-panel active" data-panel="full"></div>
-      <div id="preprint-publications" class="publication-list tab-panel" data-panel="preprints"></div>
     </section>
 
     <section id="projects" class="band section-padding">
@@ -409,6 +394,28 @@
       </div>
     </section>
 
+    <section id="all-publications" class="section-padding">
+      <div class="section-heading centered">
+        <h2>Full publications and manuscripts</h2>
+        <p>Citation counts and metrics from Google Scholar, updated December 2026.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Publication categories">
+        <button class="tab active" type="button" data-tab="full">Full Publications</button>
+        <button class="tab" type="button" data-tab="preprints">Preprints / Under Review</button>
+      </div>
+
+      <div class="publication-tools">
+        <label class="search-label" for="publication-search">Search publications</label>
+        <input id="publication-search" type="search" placeholder="Search by title, venue, year, or author..." />
+      </div>
+
+      <div id="full-publications" class="publication-list tab-panel active" data-panel="full"></div>
+      <div id="preprint-publications" class="publication-list tab-panel" data-panel="preprints"></div>
+    </section>
+
+
+
     <section id="patents" class="section-padding two-column">
       <div class="section-heading sticky-heading">
         <h2>Inventive work</h2>
@@ -487,9 +494,10 @@
     <a href="#top">Back to top</a>
   </footer>
 
-  <script src="assets/site.js?v=13"></script>
-  <script type="module" src="assets/scene.js?v=13"></script>
-  <script type="module" src="assets/robot.js?v=13"></script>
-  <script type="module" src="assets/lqg-demo.js?v=13"></script>
+  <script src="assets/site.js?v=14"></script>
+  <script src="assets/contours.js?v=14"></script>
+  <script type="module" src="assets/scene.js?v=14"></script>
+  <script type="module" src="assets/robot.js?v=14"></script>
+  <script type="module" src="assets/lqg-demo.js?v=14"></script>
 </body>
 </html>
