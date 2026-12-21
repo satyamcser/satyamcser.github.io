@@ -1178,3 +1178,123 @@ textarea {
 .hero-card > * {
   border-radius: 0 !important;
 }
+
+/* LQG demo */
+.lqg-demo {
+  margin: 8px 0 26px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.lqg-head h4 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+}
+.lqg-head p,
+.lqg-note {
+  margin: 0 0 12px;
+  max-width: 880px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.lqg-view {
+  width: 100%;
+  height: 340px;
+  border: 1px solid var(--line);
+  background: #fafbfa;
+}
+.lqg-view canvas { display: block; width: 100% !important; height: 100% !important; }
+.lqg-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin: 12px 0 6px;
+}
+.lqg-controls input[type="range"] { flex: 1 1 200px; accent-color: var(--cyan); }
+.lqg-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin-bottom: 8px;
+  font-size: 0.92rem;
+}
+.lqg-steer,
+.lqg-err {
+  display: block;
+  width: 100%;
+  height: 150px;
+  margin-top: 6px;
+}
+@media (max-width: 820px) {
+  .lqg-view { height: 260px; }
+}
+
+/* Livelier reading: tinted bands, side photo, margin notes */
+.band {
+  background: #f3f6f5;
+  box-shadow: 0 0 0 100vmax #f3f6f5;
+  clip-path: inset(0 -100vmax);
+}
+.side-photo,
+.wide-photo {
+  margin: 22px 0 0;
+}
+.side-photo img,
+.wide-photo img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+}
+.wide-photo {
+  max-width: 760px;
+  margin: 0 auto 34px;
+}
+.wide-photo img {
+  max-height: 300px;
+  object-fit: cover;
+}
+.side-photo figcaption,
+.wide-photo figcaption {
+  margin-top: 6px;
+  color: var(--muted-2);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+.sidenotes {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 14px;
+  margin: 22px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+.sidenotes dt {
+  color: var(--cyan);
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+}
+.sidenotes dd {
+  margin: 0;
+  color: var(--muted);
+}
+.large-card p:first-of-type {
+  font-size: 1.12rem;
+  color: var(--text);
+}
+.large-card strong,
+.card-see a {
+  color: var(--text);
+}
+.card-see {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  color: var(--muted-2);
+  font-style: italic;
+}
+.card-see a {
+  text-decoration: underline;
+  text-decoration-color: var(--cyan);
+  text-underline-offset: 3px;
+}
+

@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" />
-  <link rel="stylesheet" href="assets/styles.css?v=8" />
-  <link rel="stylesheet" href="assets/scene.css?v=8" />
+  <link rel="stylesheet" href="assets/styles.css?v=9" />
+  <link rel="stylesheet" href="assets/scene.css?v=9" />
 
   <script type="application/ld+json">
   {
@@ -165,16 +165,27 @@
     <section id="about" class="section-padding two-column">
       <div class="section-heading sticky-heading">
         <h2>Research identity</h2>
+        <figure class="side-photo">
+          <img src="assets/photos/car-test-curve.jpg" alt="Inside the Hyundai Tucson research vehicle during a controller test through a curve" loading="lazy" />
+          <figcaption>Real-vehicle controller testing, AXE Lab, 2026</figcaption>
+        </figure>
+        <dl class="sidenotes">
+          <dt>Now</dt><dd>PhD researcher, AXE Lab, KAIST</dd>
+          <dt>Focus</dt><dd>End-to-end planning and control for autonomous driving</dd>
+          <dt>Recent</dt><dd>Innovation Award, NVIDIA AlpaSim Challenge 2026</dd>
+          <dt>Venue</dt><dd>First-author paper at IEEE ICDM 2025</dd>
+          <dt>Service</dt><dd>NeurIPS 2026 reviewer, AAAI 2026 program committee</dd>
+        </dl>
       </div>
       <div class="content-card large-card">
         <p>
-          I am an AI researcher and engineer at the KAIST Kim Jaechul Graduate School of AI, conducting PhD research in the Automotive Intelligence X Electrification (AXE) Lab. My research focuses on end-to-end planning for autonomous driving: what planning modules represent in their latent states, and the control architectures that turn those plans into motion.
+          I am an AI researcher and engineer at the KAIST Kim Jaechul Graduate School of AI, conducting PhD research in the Automotive Intelligence X Electrification (AXE) Lab. My research focuses on <strong>end-to-end planning for autonomous driving</strong>: what planning modules represent in their latent states, and the control architectures that turn those plans into motion.
         </p>
         <p>
-          The thread through my work is intelligence that holds up outside the lab: systems that are interpretable, stable, and safe when they meet the real world. That runs from self-driving cars to robots and physical AI, through reinforcement learning and safe control, to tools for understanding what large models have learned.
+          The thread through my work is <strong>intelligence that holds up outside the lab</strong>: systems that are interpretable, stable, and safe when they meet the real world. That runs from self-driving cars to robots and physical AI, through reinforcement learning and safe control, to tools for understanding what large models have learned.
         </p>
         <p>
-          Alongside my core research, I build complete robotics systems that span perception, planning, control, and simulation. I have also served the research community as a NeurIPS 2026 reviewer and an AAAI 2026 Program Committee member.
+          Alongside my core research, I build <strong>complete robotics systems</strong> that span perception, planning, control, and simulation. I have also served the research community as a NeurIPS 2026 reviewer and an AAAI 2026 Program Committee member.
         </p>
         <div class="chips" aria-label="Core areas">
           <span>Autonomous Driving</span>
@@ -190,15 +201,20 @@
       </div>
     </section>
 
-    <section id="research" class="section-padding">
+    <section id="research" class="band section-padding">
       <div class="section-heading centered">
         <h2>Research directions</h2>
         <p>Four connected directions, all aimed at AI that perceives, decides, and acts reliably in the physical world.</p>
       </div>
+      <figure class="wide-photo">
+        <img src="assets/photos/apollo-telemetry.jpg" alt="Apollo autonomous driving visualization with live curvature and tracking-error plots" loading="lazy" />
+        <figcaption>Apollo visualization during a lateral-control test: the planned path, the vehicle, and live curvature and tracking-error telemetry.</figcaption>
+      </figure>
       <div class="research-grid">
         <article class="content-card research-card">
           <h3>Autonomous Driving and Planning</h3>
           <p>End-to-end planning, latent planning states, perception-to-control pipelines, and controller design for self-driving systems.</p>
+          <p class="card-see">See: <a href="#projects">Augmented LQG on a real car</a>, <a href="#publications">AXE challenge report</a></p>
         </article>
         <article class="content-card research-card">
           <h3>Reinforcement Learning and Safe Control</h3>
@@ -207,10 +223,12 @@
         <article class="content-card research-card">
           <h3>Interpretable AI and Model Dynamics</h3>
           <p>Koopman operators, spectral methods, and entropy signals for understanding learned models, from planning latents to semantic drift and hallucination in LLMs.</p>
+          <p class="card-see">See: <a href="#publications">Koopman spectral dynamics, ICDM 2025</a></p>
         </article>
         <article class="content-card research-card">
           <h3>Robotics and Physical AI</h3>
           <p>Robot perception, mobile robots, motion planning, and simulation for embodied systems that close the loop from sensing to control.</p>
+          <p class="card-see">See: <a href="#robotics">interactive robot arm</a></p>
         </article>
       </div>
     </section>
@@ -238,7 +256,7 @@
       </div>
     </section>
 
-    <section id="robotics" class="section-padding robotics-section">
+    <section id="robotics" class="band section-padding robotics-section">
       <div class="robotics-copy">
         <h2>Intelligence that moves</h2>
         <p>
@@ -298,7 +316,7 @@
       <div id="preprint-publications" class="publication-list tab-panel" data-panel="preprints"></div>
     </section>
 
-    <section id="projects" class="section-padding">
+    <section id="projects" class="band section-padding">
       <div class="section-heading centered">
         <h2>Selected applied AI systems</h2>
       </div>
@@ -326,6 +344,23 @@
             <video src="assets/videos/lqg-car-curve.mp4" poster="assets/videos/lqg-car-curve.jpg" muted loop playsinline controls preload="none"></video>
             <figcaption>In-vehicle test through a curve with a safety driver standing by</figcaption>
           </figure>
+        </div>
+
+        <div id="lqg-demo" class="lqg-demo">
+          <div class="lqg-head">
+            <h4>Try it: baseline vs augmented LQG on one corner</h4>
+            <p>A teaching simulation, not data from the research car: a linear bicycle model with steering lag, sensor noise and Kalman filters, run with the same LQR gains for both controllers. Lateral error is drawn 8&times; larger on the road so centimetres are visible.</p>
+          </div>
+          <div class="lqg-view" aria-label="Top-down view of two simulated cars driving the same corner"></div>
+          <div class="lqg-controls">
+            <label for="lqg-radius">Corner radius <output id="lqg-radius-out">25 m</output></label>
+            <input id="lqg-radius" type="range" min="15" max="60" step="5" value="25" />
+            <button id="lqg-replay" class="scene-btn" type="button">Run again</button>
+          </div>
+          <div class="lqg-stats"></div>
+          <canvas class="lqg-steer" aria-label="Steering angle over distance"></canvas>
+          <canvas class="lqg-err" aria-label="Lateral error over distance"></canvas>
+          <p class="lqg-note">Lower the radius to make the corner sharper. On gentle and moderate corners the augmented controller holds the lane far more tightly. On very sharp corners, it overshoots more after the exit because its curvature estimate lags. That is the open problem described below.</p>
         </div>
 
         <div class="feature-columns">
@@ -400,7 +435,7 @@
       <div id="book-list" class="stack-list"></div>
     </section>
 
-    <section id="awards" class="section-padding">
+    <section id="awards" class="band section-padding">
       <div class="section-heading centered">
         <h2>Awards and academic service</h2>
       </div>
@@ -464,8 +499,9 @@
     <a href="#top">Back to top</a>
   </footer>
 
-  <script src="assets/site.js?v=8"></script>
-  <script type="module" src="assets/scene.js?v=8"></script>
-  <script type="module" src="assets/robot.js?v=8"></script>
+  <script src="assets/site.js?v=9"></script>
+  <script type="module" src="assets/scene.js?v=9"></script>
+  <script type="module" src="assets/robot.js?v=9"></script>
+  <script type="module" src="assets/lqg-demo.js?v=9"></script>
 </body>
 </html>
