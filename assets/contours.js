@@ -78,8 +78,8 @@
           }
         }
       }
-      ctx.strokeStyle = k % 2 ? "rgba(15, 118, 110, 0.15)" : "rgba(15, 118, 110, 0.26)";
-      ctx.lineWidth = k % 2 ? 0.8 : 1.1;
+      ctx.strokeStyle = k % 2 ? "rgba(15, 118, 110, 0.3)" : "rgba(15, 118, 110, 0.5)";
+      ctx.lineWidth = k % 2 ? 0.9 : 1.3;
       ctx.stroke();
     });
   }
