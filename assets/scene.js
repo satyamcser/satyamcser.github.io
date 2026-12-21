@@ -734,7 +734,8 @@ function start() {
     }
     camera.position.copy(camPos);
     camera.lookAt(camLook);
-    canvas.style.opacity = String((mobile ? 0.62 : 0.85) * (1 - 0.45 * p) + 0.15 * orbit.w);
+    // Strong in the hero, nearly invisible behind the sections below so text stays readable.
+    canvas.style.opacity = String((mobile ? 0.62 : 0.85) * (1 - 0.9 * p) + 0.15 * orbit.w);
     return p;
   }
 

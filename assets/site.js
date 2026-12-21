@@ -15,15 +15,17 @@ const selectedPublications = [
     title: "Koopman Spectral Dynamics for Interpretable and Predictive Semantic Drift in Language Models",
     venue: "IEEE ICDM 2025",
     note: "First author, presented",
-    figure: "", // add assets/figures/koopman-icdm.jpg to show this card
+    figure: "assets/figures/koopman-icdm.jpg",
+    figureAlt: "UMAP projection of the word 'gay' drifting from 1800 to 1990, with the Koopman forecast continuing the trajectory",
     links: [{ url: "https://doi.org/10.1109/ICDM65498.2025.00068", label: "Paper" }]
   },
   {
     title: "EDL-HJAE: An Ensemble Deep Learning Framework for Multimodal Gait Analysis and Hip Joint Asymmetry Evaluation",
     venue: "Multimedia Tools and Applications, 2026",
     note: "Second author",
-    figure: "", // add assets/figures/edl-hjae.jpg to show this card
-    links: []
+    figure: "assets/figures/edl-hjae.jpg",
+    figureAlt: "EDL-HJAE workflow: raw gait data, preprocessing, three bootstrapped CNN and LSTM models, and an ensemble that detects gait velocity",
+    links: [{ url: "https://doi.org/10.1007/s11042-026-21486-1", label: "Paper" }]
   }
 ];
 
