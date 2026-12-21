@@ -93,6 +93,90 @@ function makeCar(edgeColor) {
   return car;
 }
 
+// Ego vehicle: a low-poly SUV in the shape of the lab's research car, built in code (no external model),
+// with "AXE LAB KAIST" on both front doors and a roof LiDAR.
+function sideDecal(text) {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 96;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#1d4ed8";
+  ctx.font = "700 58px 'Times New Roman', Times, serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(text, 256, 52);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false });
+}
+
+function extrudeProfile(points, width) {
+  const shape = new THREE.Shape(points.map(([u, v]) => new THREE.Vector2(u, v)));
+  const geo = new THREE.ExtrudeGeometry(shape, { depth: width, bevelEnabled: false });
+  geo.rotateY(-Math.PI / 2); // profile u -> car z (front is -z), depth -> car x
+  geo.translate(width / 2, 0, 0);
+  return geo;
+}
+
+function makeSUV(edgeColor) {
+  const car = new THREE.Group();
+  const W = 1.86;
+  const bodyGeo = extrudeProfile([
+    [-2.25, 0.32], [-2.25, 0.78], [-2.08, 0.96], [-0.98, 1.08], [-0.28, 1.6],
+    [1.6, 1.58], [2.14, 1.12], [2.25, 0.96], [2.25, 0.32]
+  ], W);
+  car.add(new THREE.Mesh(bodyGeo, new THREE.MeshBasicMaterial({ color: COLORS.body })));
+  car.add(new THREE.LineSegments(new THREE.EdgesGeometry(bodyGeo, 20), lineMaterial(edgeColor, 0.95)));
+
+  // glasshouse, slightly proud of the body so it reads from every angle
+  const glassGeo = extrudeProfile([[-0.9, 1.12], [-0.3, 1.54], [1.52, 1.52], [2.02, 1.14]], W + 0.02);
+  car.add(new THREE.Mesh(glassGeo, new THREE.MeshBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.55 })));
+
+  // roof rails (the LiDAR puck is added on top in the scene)
+  const rail = new THREE.MeshBasicMaterial({ color: 0x475569 });
+  [-0.72, 0.72].forEach((x) => {
+    const r = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 1.7), rail);
+    r.position.set(x, 1.64, 0.62);
+    car.add(r);
+  });
+
+  // wheels
+  const wheelGeo = new THREE.CylinderGeometry(0.38, 0.38, 0.28, 18);
+  wheelGeo.rotateZ(Math.PI / 2);
+  const tyre = new THREE.MeshBasicMaterial({ color: 0x1f2937 });
+  const hub = new THREE.MeshBasicMaterial({ color: 0xcbd5e1 });
+  [[-0.88, -1.38], [0.88, -1.38], [-0.88, 1.36], [0.88, 1.36]].forEach(([x, z]) => {
+    const w = new THREE.Mesh(wheelGeo, tyre);
+    w.position.set(x, 0.38, z);
+    const h = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.3, 12).rotateZ(Math.PI / 2), hub);
+    h.position.copy(w.position);
+    car.add(w, h);
+  });
+
+  // lights
+  const tail = new THREE.MeshBasicMaterial({ color: 0xdc2626 });
+  [-0.68, 0.68].forEach((x) => {
+    const light = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.08, 0.04), tail);
+    light.position.set(x, 1.0, 2.26);
+    car.add(light);
+  });
+  const head = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
+  const drl = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.05, 0.04), head);
+  drl.position.set(0, 0.9, -2.2);
+  car.add(drl);
+
+  // door lettering on both sides
+  const decal = sideDecal("AXE LAB  KAIST");
+  [1, -1].forEach((side) => {
+    const plane = new THREE.Mesh(new THREE.PlaneGeometry(1.75, 0.33), decal);
+    plane.rotation.y = side * Math.PI / 2;
+    plane.position.set(side * (W / 2 + 0.012), 0.74, -0.15);
+    car.add(plane);
+  });
+  return car;
+}
+
 function makeLabel(text, color) {
   const c = document.createElement("canvas");
   c.width = 256;
@@ -231,15 +315,15 @@ function start() {
   }
 
   // Ego vehicle with spinning LiDAR, headlight beams and underglow.
-  const ego = makeCar(COLORS.cyan);
+  const ego = makeSUV(COLORS.cyan);
   const puck = edgedBox(0.5, 0.22, 0.5, 0xe2e5e0, COLORS.green);
-  puck.position.set(0, 1.58, 0.25);
+  puck.position.set(0, 1.72, 0.3);
   const ring = new THREE.Mesh(
     new THREE.TorusGeometry(0.34, 0.025, 6, 32),
     new THREE.MeshBasicMaterial({ color: COLORS.green })
   );
   ring.rotation.x = Math.PI / 2;
-  ring.position.set(0, 1.6, 0.25);
+  ring.position.set(0, 1.74, 0.3);
   ego.add(puck, ring);
 
   const beamMat = new THREE.MeshBasicMaterial({

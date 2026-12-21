@@ -2,7 +2,7 @@
 // Top-down three.js view of two simulated cars (baseline vs augmented LQG) on the same corner,
 // with steering-angle and lateral-error plots underneath. Simulation lives in lqg-sim.js.
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
-import { P, buildDesign, simulateLap, summarise } from "./lqg-sim.js?v=9";
+import { P, buildDesign, simulateLap, summarise } from "./lqg-sim.js?v=10";
 
 const root = document.getElementById("lqg-demo");
 if (root) init(root);
