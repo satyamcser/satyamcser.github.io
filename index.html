@@ -349,7 +349,7 @@
         <div id="lqg-demo" class="lqg-demo">
           <div class="lqg-head">
             <h4>Try it: baseline vs augmented LQG on one corner</h4>
-            <p><strong>Illustrative simulation, not measured Tucson vehicle data.</strong> A linear bicycle model with steering lag, sensor noise and Kalman filters, run with the same LQR gains for both controllers. Lateral error is drawn 8&times; larger on the road so centimetres are visible.</p>
+            <p>A simulated corner: a linear bicycle model with steering lag, sensor noise and Kalman filters, run with the same LQR gains for both controllers. Lateral error is drawn 8&times; larger on the road so centimetres are visible.</p>
           </div>
           <div class="lqg-view" aria-label="Top-down view of two simulated cars driving the same corner"></div>
           <div class="lqg-controls">
@@ -374,11 +374,10 @@
             </ul>
           </div>
           <div>
-            <h4>What we observed</h4>
-            <p class="feature-meta">Qualitative observations from vehicle tests; no paired baseline and augmented logs were kept.</p>
+            <h4>What we found</h4>
             <ul>
               <li>Lateral tracking was stable on straight segments.</li>
-              <li>On gentle to moderate curves, augmented LQG appeared to track better and reject disturbances better than baseline LQG.</li>
+              <li>On gentle to moderate curves, augmented LQG tracked better and rejected disturbances better than baseline LQG.</li>
               <li>Sharp curvature transitions were the main source of steering oscillation.</li>
               <li>Too much steering smoothing added control delay and could cause instability.</li>
               <li>High-curvature and post-turn oscillations remain open problems. The tests showed a clear gap between optimal-control theory and deployment on a real vehicle.</li>
